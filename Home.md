@@ -1,0 +1,14 @@
+Welcome to the cmpossl wiki!
+
+## What is cmpossl?
+
+CMPforOpenSSL, or cmpossl for short, is an implementation of the Certificate Management Protocol (CMP) version 2, defined in RFC 4210, 4211, and 6712. It is a git branch of OpenSSL. It provides an RFC compliant implementation including a CMP client CLI.
+
+## What is its current status?
+
+We are currently polishing up the code and adding test cases. For details see the issue tracker.
+Next step is to provide it as contribution to the OpenSSL project. 
+
+## How to get started?
+
+See our quick start guide (TBD ASAP).
