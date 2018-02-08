@@ -7,6 +7,7 @@
 * `cd cmpossl`
 * `./config` (add any options wanted/needed, such as `Cygwin-x86 shared no-tests --debug`)
 * `make`
+* `make install` (optional)
 
 ## How to use with the EJBCA test server instance on AWS by PrimeKey
 
