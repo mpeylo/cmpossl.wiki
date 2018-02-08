@@ -11,4 +11,4 @@ Next step is to provide it as contribution to the OpenSSL project.
 
 ## How to get started?
 
-See our quick start guide (TBD ASAP).
+See our [quick start guide](Quick-Start).
