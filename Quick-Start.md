@@ -14,9 +14,9 @@ In the following we assume using a typical Linux shell (or Cygwin under Windows)
 
 ## with the EJBCA AWS instance test CA by PrimeKey
 
-There is a zip file that contains a convenient default configuration for the client accessing the EJBCA test server.
+The repository contains a zip file that contains a convenient default configuration including the credentials the client needs for accessing the EJBCA test server.
 Let's unpack it:
-* `unzip test/cmp-test/EJBCA_AWS.zip`  &mdash; get [test configuration and credentials](../blob/cmp/test/cmp-test/EJBCA_AWS.zip)
+* `unzip test/cmp-test/EJBCA_AWS.zip`  &mdash; this file can also be [downloaded directly](../blob/cmp/test/cmp-test/EJBCA_AWS.zip)
 * `cd EJBCA_AWS`
 
 ## Typical use cases
