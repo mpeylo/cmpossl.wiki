@@ -4,11 +4,19 @@
 
 # How to build
 
+CMPforOpenSSL is build exactly like vanilla OpenSSL. In particular, the usual tools like `make` and a suitable C compiler are needed, plus a Perl 5 installation with the module `Text::Template`. For more detail see the [INSTALL](../blob/cmp/INSTALL) file.
+
 In the following we assume using a typical Linux shell (or Cygwin under Windows). 
 * `cd cmpossl`
 * `./config` (add any options wanted/needed, such as `Cygwin-x86 shared no-tests --debug`)
 * `make`
 * `make install` (optional)
+
+For a Windows native build using the Visual Studio C compiler, the commands in `cmd.exe` are similar:
+* `cd cmpossl`
+* `perl Configure VC-WIN32` (add any further options wanted/needed, such as `no-tests no-unit-test debug-
+* `nmake`
+* `nmake install` (optional)
 
 # How to use 
 
