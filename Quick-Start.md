@@ -17,7 +17,7 @@ Let's unpack it:
 * `unzip test/cmp-test/EJBCA_AWS.zip`  &mdash; get [test configuration and credentials](../blob/cmp/test/cmp-test/EJBCA_AWS.zip)
 * `cd EJBCA_AWS`
 
-## Typical use cases
+# Typical use cases
 
 In preparation for conveniently executing the following examples, let's set some shell environment variables:
 * `export PATH=../apps:$PATH`    &mdash; make the `openssl` CLI binary directly usable from the current directory
