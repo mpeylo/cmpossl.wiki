@@ -11,6 +11,8 @@
 
 ## How to use with the EJBCA test server instance on AWS by PrimeKey
 
+Get test configuration and credentials (or download directly from [here](../blob/cmp/test/cmp-test/EJBCA_AWS.zip))
+* `unzip test/cmp-test/EJBCA_AWS.zip`
 * `export OPENSSL_CONF=EJBCA_AWS/cmp.cnf` (prepare to use the given configuration; alternatively, give `-config EJBCA_AWS/cmp.cnf` as CLI argument to each invocation of `openssl cmp`)
 * `apps/openssl cmp -section ir` (initially enroll an ECC certificate)
 * `apps/openssl cmp -section cr` (enroll a further ECC certificate)
