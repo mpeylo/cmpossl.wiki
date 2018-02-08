@@ -6,7 +6,7 @@ CMPforOpenSSL, or cmpossl for short, is an implementation of the Certificate Man
 
 ## What is its current status?
 
-We are currently polishing up the code and adding test cases. For details see the [next milestone in our issue tracker](https://github.com/mpeylo/cmpossl/milestone/2).
+We are currently polishing the code and adding test cases. For details see the [next milestone in our issue tracker](https://github.com/mpeylo/cmpossl/milestone/2).
 Next step is to provide it as contribution to the OpenSSL project. 
 
 ## How to get started?
