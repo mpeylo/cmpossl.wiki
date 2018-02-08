@@ -10,7 +10,9 @@ In the following we assume using a typical Linux shell (or Cygwin under Windows)
 * `make`
 * `make install` (optional)
 
-# How to use with the EJBCA AWS instance test CA by PrimeKey
+# How to use 
+
+## with the EJBCA AWS instance test CA by PrimeKey
 
 There is a zip file that contains a convenient default configuration for the client accessing the EJBCA test server.
 Let's unpack it:
