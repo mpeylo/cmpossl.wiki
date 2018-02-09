@@ -2,35 +2,37 @@ Obtain the latest CMPforOpenSSL sources as usual:
 * `git clone https://github.com/mpeylo/cmpossl.git`
 
 Prepare a zip file containing the CMP sources and documentation:
-* `cd cmpossl`
-* `ln -s ../../include/openssl/cmp.h crypto/cmp/`
-* `ln -s ../../include/openssl/crmf.h crypto/crmf/`
-* `ln -s man1 doc/apps`
-* `ln -s man3 doc/crypto`
-* `zip ../CMPforOpenSSL-1.0.2.zip crypto/cmp/{cmp{,_int}.h,cmp_{???,http}.c} crypto/crmf/{crmf{,_int}.h,crmf_???.c} apps/cmp.c include/openssl/{cmp.h,crmf.h} doc/crypto/CMP_*.pod doc/apps/cmp.pod`
-* `cd ..`
+
+    cd cmpossl
+    ln -s ../../include/openssl/cmp.h crypto/cmp/
+    ln -s ../../include/openssl/crmf.h crypto/crmf/
+    ln -s man1 doc/apps
+    ln -s man3 doc/crypto
+    zip ../CMPforOpenSSL-1.0.2.zip crypto/cmp/{cmp{,_int}.h,cmp_{???,http}.c} crypto/crmf/{crmf{,_int}.h,crmf_???.c} apps/cmp.c include/openssl/{cmp.h,crmf.h} doc/crypto/CMP_*.pod doc/apps/cmp.pod
+    cd ..
 
 Obtain the OpenSSL 1.0.2 sources you want and unpack it, for instance:
-* `tar xzf openssl-1.0.2m.tar.gz`
-* `cd openssl-1.0.2m`
 
-Insert the CMP sources and overwrite some meta files:
-* `unzip ../CMPforOpenSSL-1.0.2.zip`
-* `unzip -o Configurations/CMPforOpenSSL-1.0.2-meta.zip`
+    wget https://www.openssl.org/source/openssl-1.0.2m.tar.gz
+    tar xzf openssl-1.0.2m.tar.gz
+    cd openssl-1.0.2m
 
-Patch some Makefiles:
-* `perl -pi~ -e "s/cms /cms cmp crmf /" Makefile.org`
-* `perl -pi~ -e "s/cms /cms cmp /" apps/Makefile`
+Insert the CMP sources, overwrite some meta files, and patch some other ones:
+
+    unzip ../CMPforOpenSSL-1.0.2.zip
+    unzip -o ../cmpossl/Configurations/CMPforOpenSSL-1.0.2-meta.zip
+    perl -pi~ -e "s/cms /cms cmp crmf /" Makefile.org
+    perl -pi~ -e "s/cms /cms cmp /" apps/Makefile
 
 Configure as usual:
 * `./config no-tests shared --debug`       &mdash; (and/or other options)
-Patch apps/Makefile again:
-* `perl -pi~ -e "s/cms.o /cms.o cmp.o /" apps/Makefile`
 
-Update various meta files:
-* `make depend`                            &mdash; (may not be strictly needed)
-* `make stacks`
-* `make errors`
+Patch apps/Makefile again and update various meta files:
+
+    perl -pi~ -e "s/cms.o /cms.o cmp.o /" apps/Makefile
+    make depend  # may not be strictly needed
+    make stacks
+    make errors
 
 Build as usual:
 * `make`
