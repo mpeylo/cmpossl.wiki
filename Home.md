@@ -10,3 +10,7 @@ Next step is to provide it as contribution to the OpenSSL project.
 ## How to get started?
 
 See our [quick start guide](Quick-Start).
+
+## How to use the CLI?
+
+The latest version of the documentation for the `openssl cmp` app may be found [here](../blob/cmp/doc/man1/cmp.pod)
