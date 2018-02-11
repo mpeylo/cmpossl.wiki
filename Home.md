@@ -13,4 +13,4 @@ See our [quick start guide](Quick-Start).
 
 ## How to use the CLI?
 
-The latest version of the documentation for the `openssl cmp` app may be found [here](../blob/cmp/doc/man1/cmp.pod)
+The latest version of the documentation for the `openssl cmp` app can be found [here](../blob/cmp/doc/man1/cmp.pod).
