@@ -11,7 +11,8 @@ Next step is to provide it as contribution to the OpenSSL project.
 
 See our [quick start guide](Quick-Start).
 
-## How to use the CLI?
+## How to use?
 
-The latest version of the documentation for the `openssl cmp` app can be found [here](../blob/cmp/doc/man1/cmp.pod).
+The latest version of the documentation for the `openssl cmp` CLI app can be found [here](../blob/cmp/doc/man1/cmp.pod).
+
 The API documentation is in the files starting `CMP_` within the [overall OpenSSL API](../tree/cmp/doc/man3).
