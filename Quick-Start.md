@@ -30,7 +30,7 @@ Apart from that, the build commands are very similar to the ones given above:
 ## with OpenSSL 1.0.2
 
 We made sure that the CMPforOpenSSL code also builds with OpenSSL 1.0.2 (LTS).
-The details how to do this can be found on a [separate page](../Build-CMP-for-OpenSSL-1.0.2).
+The details how to do this can be found on a [separate page](Build-CMP-for-OpenSSL-1.0.2).
 
 # How to use 
 
