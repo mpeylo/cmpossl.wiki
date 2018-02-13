@@ -30,6 +30,7 @@ Configure as usual:
 Patch apps/Makefile again and update various meta files:
 
     perl -pi~ -e "s/cms.o /cms.o cmp.o /" apps/Makefile
+    touch apps/progs.pl
     make depend  # may not be strictly needed
     make stacks
     make errors
