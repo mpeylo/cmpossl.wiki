@@ -23,7 +23,7 @@ Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for t
 
 Apart from that, the build commands are very similar to the ones given above:
 * `cd cmpossl`
-* `perl Configure VC-WIN32` (or use `debug-VC-WIN32` or `VC-WIN64A` or `debug-VC-WIN64A`; add any further options wanted/needed, such as `no-tests no-unit-test`)
+* `perl Configure VC-WIN32` (or use `debug-VC-WIN32` or `VC-WIN64A` or `debug-VC-WIN64A`; add any further options wanted/needed, such as `no-shared` `no-tests no-unit-test`)
 * `nmake`
 * `nmake install` (optional)
 
