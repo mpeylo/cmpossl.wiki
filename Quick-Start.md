@@ -16,14 +16,14 @@ In the following we assume using a typical Linux shell (or Cygwin under Windows)
 
 ## under Windows
 
-For a Windows native build using the Microsoft Visual C++ compiler `cl` and related tools like `nmake` on the command line (`cmd.exe`), some environment variables like PATH need to be set. For instance, for a regular Visual Studio version 14.0 installation, this can be achieved by invoking
+For a Windows native build using the Microsoft Visual C++ compiler `cl` and related tools like `nmake` on the command line (`cmd.exe`), some environment variables like PATH need to be set. For instance, for a regular 32-bit Visual Studio version 14.0 installation, this can be achieved by invoking
 * `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat"`
 
 Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for the more efficient crypto algorithm implementations. See also [NOTES.WIN](../blob/cmp/NOTES.WIN).
 
 Apart from that, the build commands are very similar to the ones given above:
 * `cd cmpossl`
-* `perl Configure VC-WIN32` (or use `debug-VC-WIN32` or `VC-WIN64A` or `debug-VC-WIN64A`; add any further options wanted/needed, such as `no-shared` `no-tests no-unit-test`)
+* `perl Configure VC-WIN32` (or use `debug-VC-WIN32`; add any further options wanted/needed, such as `no-shared` and `no-tests no-unit-test`).
 * `nmake`
 * `nmake install` (optional)
 
