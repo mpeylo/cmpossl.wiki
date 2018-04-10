@@ -49,6 +49,7 @@ Let's unpack it and enter the directory produced this way:
 In preparation for conveniently executing the following examples, let's set some shell environment variables:
 * `export PATH=../apps:$PATH`    &mdash; incase the `openssl` CLI is not installed, make it directly usable from the EJBCA_AWS directory
 * `export OPENSSL_CONF=cmp.cnf`  &mdash; prepare to use the given configuration; alternatively, give `-config cmp.cnf` as CLI argument to each invocation of `openssl cmp`
+* if you are in need of using an HTTP proxy, you can set it in the configuration file or give it using the -proxy option on the command line
 
 ### Initially enroll a certificate
 
