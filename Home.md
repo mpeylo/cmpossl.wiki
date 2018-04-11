@@ -5,7 +5,8 @@ _CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Ma
 ## What is its current status?
 
 We are currently polishing the code and increasing the amount of test cases. For details see the [next milestone in our issue tracker](https://github.com/mpeylo/cmpossl/milestone/2).
-Next step is to provide it as contribution to the OpenSSL project. 
+Next step is to provide it as contribution to the OpenSSL project:
+- 2018-04-10: a [pre-announcement](https://github.com/openssl/openssl/issues/5926) has been done to the upstream OpenSSL GitHub
 
 ## How to get started?
 
