@@ -10,7 +10,7 @@ CMPforOpenSSL is built exactly like vanilla OpenSSL. In particular, the usual to
 
 In a typical Linux shell (or Cygwin under Windows), issue the following commands.
 * `cd cmpossl`
-* `./config` (add any options wanted/needed, such as `Cygwin-x86 shared no-tests --debug`)
+* `./config` (add any options wanted/needed, such as `Cygwin-x86 no-shared no-tests --debug`)
 * `make`
 * `make install` (optional)
 
@@ -24,7 +24,7 @@ Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for t
 
 Apart from that, the build commands are very similar to the ones given above:
 * `cd cmpossl`
-* `perl Configure VC-WIN32` (or use `debug-VC-WIN32` or `VC-WIN64A` etc.; add any further options wanted/needed, such as `no-shared` and `no-tests no-unit-test`).
+* `perl Configure VC-WIN32` (or use `debug-VC-WIN32` or `VC-WIN64A` etc.; add any further options wanted/needed, such as `no-shared` and `no-tests`).
 * `nmake`
 * `nmake install` (optional)
 
