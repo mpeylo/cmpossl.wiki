@@ -4,9 +4,23 @@
 
 # How to build
 
-CMPforOpenSSL is built exactly like vanilla OpenSSL. In particular, the usual tools like `make` and a suitable C compiler are needed, plus a Perl 5 installation with the module `Text::Template` for file management scripts. For more detail see the [INSTALL](../blob/cmp/INSTALL) file.
+## Simple, fast, and more stable way: dynamically linking with OpenSSL
 
-## under Linux/Cygwin
+Create standalone `libcmp`:
+```
+cd cmpossl
+git checkout cmp-lib4
+OPENSSL_DIR=<absolute-or-relative-path-to-OpenSSL> make -f Makefile_cmp
+```
+If no `OPENSSL_DIR` is given then '/usr' is assumed in case it contains `include/openssl/`, else `.` (the current directory).
+
+The specific header files `cmp.h` and `crmf.h can be found in `include_cmp/openssl/`.
+
+## Alternative: patching the OpenSSL sources
+
+CMPforOpenSSL be be built as a patch of OpenSSL, such that the procedure is quite the same as with vanilla OpenSSL. In particular, the usual tools like `make` and a suitable C compiler are needed, plus a Perl 5 installation with the module `Text::Template` for file management scripts. For more detail see the [INSTALL](../blob/cmp/INSTALL) file.
+
+### under Linux/Cygwin
 
 In a typical Linux shell (or Cygwin under Windows), issue the following commands.
 * `cd cmpossl`
@@ -14,7 +28,7 @@ In a typical Linux shell (or Cygwin under Windows), issue the following commands
 * `make`
 * `make install` (optional)
 
-## under Windows
+### under Windows
 
 For a Windows native build using the Microsoft Visual C/C++ compiler `cl` and related tools like `nmake` on the command line (`cmd.exe`), some environment variables like PATH need to be set. For instance, for a normal 32-bit build on a regular 32-bit Visual Studio version 14.0 installation, this can be achieved by invoking
 * `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" x86`
@@ -28,7 +42,7 @@ Apart from that, the build commands are very similar to the ones given above:
 * `nmake`
 * `nmake install` (optional)
 
-## with OpenSSL 1.0.2
+### with OpenSSL 1.0.2
 
 We made sure that the CMPforOpenSSL code also builds with OpenSSL 1.0.2 (LTS).
 The details how to do this can be found on a [separate page](Build-CMP-for-OpenSSL-1.0.2).
