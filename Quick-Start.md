@@ -12,9 +12,9 @@ cd cmpossl
 git checkout cmp-lib4
 OPENSSL_DIR=<absolute-or-relative-path-to-OpenSSL> make -f Makefile_cmp
 ```
-If no `OPENSSL_DIR` is given then '/usr' is assumed in case it contains `include/openssl/`, else `.` (the current directory).
+If no `OPENSSL_DIR` is given then `/usr` is assumed in case it contains `include/openssl/`, else `.` (the current directory).
 
-The specific header files `cmp.h` and `crmf.h can be found in `include_cmp/openssl/`.
+The specific header files `cmp.h` and `crmf.h` can be found in `include_cmp/openssl/`.
 
 ## Alternative: patching the OpenSSL sources
 
