@@ -17,10 +17,10 @@ Obtain the OpenSSL 1.0.2 sources you want and unpack it, for instance:
     tar xzf openssl-1.0.2m.tar.gz
     cd openssl-1.0.2m
 
-Insert the CMP sources, overwrite some meta files, and patch some other ones:
+Insert the CMP sources, overwrite some meta files, and patch some other ones using [CMPforOpenSSL-1.0.2-meta.zip](https://github.com/openssl/openssl/raw/8478f278372287e6ba035ccf00b09ab24708ee3c/Configurations/CMPforOpenSSL-1.0.2-meta.zip):
 
     unzip ../CMPforOpenSSL-1.0.2.zip
-    unzip -o ../cmpossl/Configurations/CMPforOpenSSL-1.0.2-meta.zip
+    unzip -o ../CMPforOpenSSL-1.0.2-meta.zip
     perl -pi~ -e "s/cms /cms cmp crmf /" Makefile.org
     perl -pi~ -e "s/cms /cms cmp /" apps/Makefile
 
