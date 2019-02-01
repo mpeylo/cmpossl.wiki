@@ -29,7 +29,7 @@ Insert the CMP sources, overwrite some meta files, and patch some other ones usi
 Configure as usual, but adding some compatibility CFLAGS:
 * `CFLAGS="-Wno-discarded-qualifiers -Wno-incompatible-pointer-types" ./config no-tests shared --debug`       &mdash; (and/or other options)
 
-Patch apps/Makefile again, add compatibility decls to openssl/include/{cmp.h,crmf.h}, and update various meta files:
+Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,crmf.h}`, add some dummy header files, and update various meta files:
 
     perl -pi~ -e "s/cms.o /cms.o cmp.o /" apps/Makefile
     perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CRMF_H \*/@/* BEGIN ERROR CODES */\n#endif /* !defined OSSL_HEADER_CRMF_H */@' include/openssl/crmf.h
@@ -103,7 +103,7 @@ Patch apps/Makefile again, add compatibility decls to openssl/include/{cmp.h,crm
              (x)->ex_flags & EXFLAG_KUSAGE) ? (x)->ex_kusage : (unsigned long) ~0)
     # define TLS_client_method SSLv23_client_method@' include/openssl/cmp.h
 
-    mkdir include/internal && touch include/internal/cryptlib.h
+    mkdir -p include/internal && touch include/internal/cryptlib.h
     touch include/openssl/{cmp,crmf}err.h
     perl util/mkerr.pl -write crypto/{cmp,crmf}/*.c
     touch apps/progs.pl
