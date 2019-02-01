@@ -33,7 +33,8 @@ Patch apps/Makefile again, add compatibility decls to openssl/include/{cmp.h,crm
     perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CMP_H \*/@/* BEGIN ERROR CODES */\n#endif /* !defined OSSL_HEADER_CMP_H */@' include/openssl/cmp.h
     perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CRMF_H \*/@/* BEGIN ERROR CODES */\n#endif /* !defined OSSL_HEADER_CRMF_H */@' include/openssl/crmf.h
     perl -pi -e 's@DEFINE_STACK_OF\(OSSL_CRMF_MSG\)@#define DEFINE_STACK_OF(T)\n#define X509_PUBKEY_get0(x)((x)->pkey)\n#define uint64_t long\n#define ASN1_INTEGER_get_uint64(pvar, a) ((*(pvar)=ASN1_INTEGER_get(a)) != -1)\nDEFINE_STACK_OF(OSSL_CRMF_MSG)@' include/openssl/crmf.h
-    perl util/mkerr.pl  -write
+    touch include/openssl/{cmp,crmf}err.h
+    perl util/mkerr.pl -write crypto/{cmp,crmf}/*.c
     touch apps/progs.pl
     make depend  # may not be strictly needed
     make stacks && make errors
