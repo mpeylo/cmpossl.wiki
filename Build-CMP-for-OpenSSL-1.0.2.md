@@ -1,4 +1,4 @@
-**Warning**: despite the bulky compatibility quirks given below, recent CMPforOpenSSL versions won't build fully with OpenSSL 1.0.2 using this procedure. Better use the standalone build described in [Simple, fast, and more stable way: dynamically linking with OpenSSL](Quick-Start#simple-fast-and-more-stable-way-dynamically-linking-with-openssl).
+**Warning**: despite the bulky compatibility quirks given below, recent CMPforOpenSSL versions likely will not build fully with OpenSSL 1.0.2 using this procedure. Better use the standalone build described in [Simple, fast, and more stable way: dynamically linking with OpenSSL](Quick-Start#simple-fast-and-more-stable-way-dynamically-linking-with-openssl).
 
 Obtain the latest CMPforOpenSSL sources as usual:
 * `git clone https://github.com/mpeylo/cmpossl.git`
@@ -26,14 +26,16 @@ Insert the CMP sources, overwrite some meta files, and patch some other ones usi
     perl -pi~ -e "s/cms /cms cmp crmf /" Makefile.org
     perl -pi~ -e "s/cms /cms cmp /" apps/Makefile
 
-Configure as usual, but adding some compatibility CFLAGS:
-* `CFLAGS="-Wno-discarded-qualifiers -Wno-incompatible-pointer-types" ./config no-tests shared --debug`       &mdash; (and/or other options)
+Configure as usual, but add some compatibility quirks:
+* `./config no-tests shared --debug`    -Wno-discarded-qualifiers -Wno-incompatible-pointer-types    &mdash; (and/or other options)
 
 Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,crmf.h}`, add some dummy header files, and update various meta files:
 
     perl -pi~ -e "s/cms.o /cms.o cmp.o /" apps/Makefile
-    perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CRMF_H \*/@/* BEGIN ERROR CODES */\n#endif /* !defined OSSL_HEADER_CRMF_H */@' include/openssl/crmf.h
-    perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CMP_H \*/@/* BEGIN ERROR CODES */\n#endif /* !defined OSSL_HEADER_CMP_H */@' include/openssl/cmp.h
+    perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CRMF_H \*/@/* BEGIN ERROR CODES */
+                    #endif /* !defined OSSL_HEADER_CRMF_H */@' include/openssl/crmf.h
+    perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CMP_H \*/@/* BEGIN ERROR CODES */
+                    #endif /* !defined OSSL_HEADER_CMP_H */@' include/openssl/cmp.h
     perl -pi -e 's@DEFINE_STACK_OF\(OSSL_CRMF_MSG\)@
     #define DEFINE_STACK_OF(type) struct stack_st_##type;
     #define X509_PUBKEY_get0(x)((x)->pkey)
