@@ -1,4 +1,4 @@
-Warning: despite bulky compatibility quirks given below, the recent CMPforOpenSSL version won't build fully with OpenSSL 1.0.2 using this procedure. Better use the standalone build described in [Simple, fast, and more stable way: dynamically linking with OpenSSL](Quick-Start#simple-fast-and-more-stable-way-dynamically-linking-with-openssl).
+**Warning**: despite the bulky compatibility quirks given below, recent CMPforOpenSSL versions won't build fully with OpenSSL 1.0.2 using this procedure. Better use the standalone build described in [Simple, fast, and more stable way: dynamically linking with OpenSSL](Quick-Start#simple-fast-and-more-stable-way-dynamically-linking-with-openssl).
 
 Obtain the latest CMPforOpenSSL sources as usual:
 * `git clone https://github.com/mpeylo/cmpossl.git`
