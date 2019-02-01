@@ -11,7 +11,7 @@ Prepare a zip file containing the CMP sources and documentation:
     zip ../CMPforOpenSSL-1.0.2.zip crypto/cmp/{cmp{,_int}.h,cmp_{???,http}.c} crypto/crmf/{crmf{,_int}.h,crmf_???.c} apps/cmp.c include/openssl/{cmp.h,crmf.h} doc/crypto/CMP_*.pod doc/apps/cmp.pod
     cd ..
 
-Obtain the OpenSSL 1.0.2 sources you want and unpack it, for instance:
+Obtain the OpenSSL 1.0.2 sources you want and unpack them, for instance:
 
     wget https://www.openssl.org/source/openssl-1.0.2m.tar.gz
     tar xzf openssl-1.0.2m.tar.gz
@@ -30,10 +30,10 @@ Configure as usual:
 Patch apps/Makefile again and update various meta files:
 
     perl -pi~ -e "s/cms.o /cms.o cmp.o /" apps/Makefile
+    perl util/mkerr.pl  -write
     touch apps/progs.pl
     make depend  # may not be strictly needed
-    make stacks
-    make errors
+    make stacks && make errors
 
 Build as usual:
 * `make`
