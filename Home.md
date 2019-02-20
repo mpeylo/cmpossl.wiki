@@ -7,12 +7,12 @@ _CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Ma
 We are on the way to contribute the code to the OpenSSL project:
 - 2018-04-10: a [pre-announcement](https://github.com/openssl/openssl/issues/5926) has been done to the upstream OpenSSL GitHub
 - 2018-06-30: [high-level review of code by OpenSSL commiters](https://github.com/openssl/openssl/pull/6811) (suggestions implemented)
-- 2018-09-28: [detailed review of CRMF API by OpenSSL commiters](https://github.com/openssl/openssl/pull/7328) (ongoing, while suggestions are already implemented)
+- 2018-09-28: [detailed review of CRMF API by OpenSSL commiters](https://github.com/openssl/openssl/pull/7328) - finished
+- 2018-11-16: [detailed review of CRMF code by OpenSSL commiters](https://github.com/openssl/openssl/pull/7646) - ongoing, while suggestions are already implemented
 - future: step-by-step review of 
-  1. CRMF library code
-  2. CMP API
-  3. CMP library code
-  4. CMP application
+   *  CMP API
+   *  CMP library code
+   *  CMP application
 
 ## How to get started?
 
