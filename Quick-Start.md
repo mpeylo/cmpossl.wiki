@@ -60,6 +60,7 @@ The details how to do this can be found on a [separate page](Build-CMP-for-OpenS
 
 The latest version of the documentation for the `openssl cmp` app may be found [here](../blob/cmp/doc/man1/cmp.pod).
 
+<!--
 ## with the EJBCA AWS instance test CA by [PrimeKey](https://www.primekey.com/)
 
 The repository contains a zip file that contains a convenient default configuration including the credentials the client needs for accessing the EJBCA test server. This file can also be [downloaded directly](../blob/cmp/test/cmp-test/EJBCA_AWS.zip).
@@ -67,6 +68,7 @@ The repository contains a zip file that contains a convenient default configurat
 Let's unpack it and enter the directory produced this way:
 * `unzip test/cmp-test/EJBCA_AWS.zip`
 * `cd EJBCA_AWS`
+-->
 
 ## Typical use cases
 
