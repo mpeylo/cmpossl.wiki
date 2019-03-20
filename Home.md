@@ -9,6 +9,7 @@ We are on the way to contribute the code to the OpenSSL project:
 - 2018-06-30: [high-level review of code by OpenSSL commiters](https://github.com/openssl/openssl/pull/6811) (suggestions implemented)
 - 2018-09-28: [detailed review of CRMF API by OpenSSL commiters](https://github.com/openssl/openssl/pull/7328) - finished
 - 2018-11-16: [detailed review of CRMF code by OpenSSL commiters](https://github.com/openssl/openssl/pull/7646) - ongoing, while suggestions are already implemented
+- 2019-03-12: CRMF API and code merged into OpenSSL dev master
 - future: step-by-step review of 
    *  CMP API
    *  CMP library code
