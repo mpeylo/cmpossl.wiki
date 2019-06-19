@@ -74,7 +74,7 @@ Let's unpack it and enter the directory produced this way:
 
 In preparation for conveniently executing the following examples, let's set some shell environment variables:
 * `export PATH=../apps:$PATH`    &mdash; incase the `openssl` CLI is not installed, make it directly usable from the EJBCA_AWS directory
-* `export OPENSSL_CONF=cmp.cnf`  &mdash; prepare to use the given configuration; alternatively, give `-config cmp.cnf` as CLI argument to each invocation of `openssl cmp`
+* `export OPENSSL_CONF=cmp.cnf`  &mdash; prepare to use the given configuration; alternatively, give `-config cmp.cnf` as CLI argument to each invocation of `openssl cmp`. See also the relevant section on configuration file in doc/man1/cmp.pod.
 * if you are in need of using an HTTP proxy, you can set it in the configuration file or give it using the -proxy option on the command line (proxy not yet supported for TLS-protected HTTP transfer, CRL downloading, or OSCP)
 
 ### Initially enroll a certificate
@@ -82,7 +82,7 @@ In preparation for conveniently executing the following examples, let's set some
 Let's first produce an ECC key:
 * `openssl ecparam -genkey -name prime256v1 -out test.ECC256p.pem`
 
-Enroll a certificate for it (where the configuration for accessing the CA is held in suitable sections of `cmp.cnf`):
+Enroll a certificate for it (where the configuration for accessing the CA is held in suitable sections of `cmp.cnf`, see also the relevant section on configuration file in doc/man1/cmp.pod):
 * `openssl cmp -section ECC -newkey test.ECC256p.pem -certout test.ECCcert.pem` 
 
 Now we can inspect the newly enrolled certificate:
@@ -95,7 +95,7 @@ We can also enroll an RSA certificate (for which EJBCA requires using a differen
 
 ### Enroll, update, and revoke a further certificate
 
-As specified in the configuration, by default the key input file `test.ECC256p.pem` and certificate output file `test.cert.pem` is used. The configuration file `cmp.cnf` contains pre-defined sections for performing various CMP commands.
+As specified in the configuration, by default the key input file `test.ECC256p.pem` and certificate output file `test.cert.pem` is used. The configuration file `cmp.cnf` contains pre-defined sections for performing various CMP commands, see also the relevant section on configuration file in doc/man1/cmp.pod.
 * `openssl cmp -section cr`    &mdash; enroll a further ECC certificate
 * `openssl cmp -section kur`   &mdash; update the ECC certificate
 * `openssl cmp -section rr`    &mdash; revoke the ECC certificate
