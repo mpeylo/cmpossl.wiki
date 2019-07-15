@@ -46,9 +46,9 @@ Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,
 
     perl -pi -e 's@#  define OSSL_CMP_PKISTATUS_keyUpdateWarning 6@#  define OSSL_CMP_PKISTATUS_keyUpdateWarning 6
     #  ifndef  DECLARE_ASN1_DUP_FUNCTION
-    #   define DECLARE_ASN1_DUP_FUNCTION(type) \
+    #   define DECLARE_ASN1_DUP_FUNCTION(type) \\
                DECLARE_ASN1_DUP_FUNCTION_name(type, type)
-    #   define DECLARE_ASN1_DUP_FUNCTION_name(type, name) \
+    #   define DECLARE_ASN1_DUP_FUNCTION_name(type, name) \\
                type *name##_dup(type *a);
     #   define X509_NAME_set(xn, name) X509_NAME_set((xn), (X509_NAME *)(name))
     #  endif
