@@ -26,7 +26,7 @@ Insert the CMP sources, overwrite some meta files, and patch some other ones usi
     perl -pi~ -e "s/cms /cms cmp crmf /" Makefile.org
     perl -pi~ -e "s/cms /cms cmp /" apps/Makefile
 
-Configure as usual, but add some compatibility quirks:
+Configure as usual, but add two compatibility quirks suppressing warnings that must be ignored here:
 * `./config no-tests shared --debug -Wno-discarded-qualifiers -Wno-incompatible-pointer-types`    &mdash; (and/or other options)
 
 Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,crmf.h}`, add some dummy header files, and update various meta files:
@@ -38,6 +38,31 @@ Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,
                     #endif /* !defined OSSL_HEADER_CMP_H */@' include/openssl/cmp.h
     perl -pi -e 's@DEFINE_STACK_OF\(OSSL_CRMF_MSG\)@
     #include <limits.h>
+    #  define ossl_inline __inline
+    #  define OPENSSL_FILE __FILE__
+    #  define OPENSSL_LINE __LINE__
+    #include <openssl/hmac.h>
+    #  define EVP_MAC_CTX HMAC_CTX
+    #  define EVP_MAC_CTX_new(n) OPENSSL_malloc(sizeof(HMAC_CTX))
+    #  define EVP_MAC_init(mctx) HMAC_Init(mctx, basekey, bklen, m)
+    inline int EVP_MAC_ctrl(EVP_MAC_CTX *ctx, int cmd, ...) { return 1; }
+    #  define EVP_MAC_CTRL_SET_MD 0
+    #  define EVP_MAC_CTRL_SET_KEY 0
+    #  define EVP_MAC_update HMAC_Update
+    #  define EVP_MAC_final HMAC_Final
+    #  define EVP_MAC_CTX_free(mctx) OPENSSL_free(mctx)
+    #  define EVP_MD_CTX_new()      EVP_MD_CTX_create()
+    #  define EVP_MD_CTX_reset(ctx) EVP_MD_CTX_init((ctx))
+    #  define EVP_MD_CTX_free(ctx)  EVP_MD_CTX_destroy((ctx))
+    #  define ERR_R_PASSED_INVALID_ARGUMENT CRMF_R_NULL_ARGUMENT
+    #  define int64_t long
+    #  define ASN1_INTEGER_get_int64(pvar, a) ((*(pvar)=ASN1_INTEGER_get(a)) != -1)
+    #  define ASN1_INTEGER_set_int64(a, v) ASN1_INTEGER_set(a, v)
+    #  ifndef  DECLARE_ASN1_DUP_FUNCTION
+    #   define DECLARE_ASN1_DUP_FUNCTION(type) DECLARE_ASN1_DUP_FUNCTION_name(type, type)
+    #   define DECLARE_ASN1_DUP_FUNCTION_name(type, name) type *name##_dup(type *a);
+    #   define X509_NAME_set(xn, name) X509_NAME_set((xn), (X509_NAME *)(name))
+    #  endif
     #define DEFINE_STACK_OF(type) struct stack_st_##type;
     #define X509_PUBKEY_get0(x)((x)->pkey)
     #define uint64_t long
@@ -45,13 +70,13 @@ Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,
     DEFINE_STACK_OF(OSSL_CRMF_MSG)@' include/openssl/crmf.h
 
     perl -pi -e 's@#  define OSSL_CMP_PKISTATUS_keyUpdateWarning 6@#  define OSSL_CMP_PKISTATUS_keyUpdateWarning 6
-    #  ifndef  DECLARE_ASN1_DUP_FUNCTION
-    #   define DECLARE_ASN1_DUP_FUNCTION(type) \\
-               DECLARE_ASN1_DUP_FUNCTION_name(type, type)
-    #   define DECLARE_ASN1_DUP_FUNCTION_name(type, name) \\
-               type *name##_dup(type *a);
-    #   define X509_NAME_set(xn, name) X509_NAME_set((xn), (X509_NAME *)(name))
-    #  endif
+    # ifndef  DECLARE_ASN1_DUP_FUNCTION
+    #  define DECLARE_ASN1_DUP_FUNCTION(type) \\
+              DECLARE_ASN1_DUP_FUNCTION_name(type, type)
+    #  define DECLARE_ASN1_DUP_FUNCTION_name(type, name) \\
+              type *name##_dup(type *a);
+    #  define X509_NAME_set(xn, name) X509_NAME_set((xn), (X509_NAME *)(name))
+    # endif
     # define static_ASN1_ITEM_start(itname) static const ASN1_ITEM itname##_it = {
     # define static_ASN1_SEQUENCE_END(stname) static_ASN1_SEQUENCE_END_name(stname, stname)
     # define static_ASN1_SEQUENCE_END_name(stname, tname) ;\\
@@ -114,6 +139,7 @@ Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,
     # define TLS_client_method SSLv23_client_method@' include/openssl/cmp.h
 
     mkdir -p include/internal && touch include/internal/cryptlib.h
+    rm -f include/openssl/{cmp,crmf}err.h
     touch include/openssl/{cmp,crmf}err.h
     perl util/mkerr.pl -write crypto/{cmp,crmf}/*.c
     touch apps/progs.pl
