@@ -1,4 +1,4 @@
-**Warning**: despite the bulky compatibility quirks given below, recent CMPforOpenSSL versions likely will not build fully with OpenSSL 1.0.2 using this procedure. Better use the standalone build described in [Simple, fast, and more stable way: dynamically linking with OpenSSL](Quick-Start#simple-fast-and-more-stable-way-dynamically-linking-with-openssl).
+**Warning**: despite the bulky compatibility quirks given below, recent CMPforOpenSSL versions likely may not build fully with OpenSSL 1.0.2 using this procedure, and the CLI (`apps/cmp.c`) will not work. Better use the standalone build described in [Simple, fast, and more stable way: dynamically linking with OpenSSL](Quick-Start#simple-fast-and-more-stable-way-dynamically-linking-with-openssl).
 
 Obtain the latest CMPforOpenSSL sources as usual:
 * `git clone https://github.com/mpeylo/cmpossl.git`
@@ -29,7 +29,7 @@ Insert the CMP sources, overwrite some meta files, and patch some other ones usi
 Configure as usual, but add two compatibility quirks suppressing warnings that must be ignored here:
 * `./config no-tests shared --debug -Wno-discarded-qualifiers -Wno-incompatible-pointer-types`    &mdash; (and/or other options)
 
-Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,crmf.h}`, add some dummy header files, and update various meta files:
+Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,crmf.h}`, add some dummy header files, update various meta files, and disable `apps/cmp.c`:
 
     perl -pi~ -e "s/cms.o /cms.o cmp.o /" apps/Makefile
     perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CRMF_H \*/@/* BEGIN ERROR CODES */
@@ -141,6 +141,7 @@ Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,
     mkdir -p include/internal && touch include/internal/cryptlib.h
     rm -f include/openssl/{cmp,crmf}err.h
     touch include/openssl/{cmp,crmf}err.h
+    echo "int cmp_main(int argc, char *argv[]) { return 1; }" >apps/cmp.c
     perl util/mkerr.pl -write crypto/{cmp,crmf}/*.c
     touch apps/progs.pl
     make depend  # may not be strictly needed
