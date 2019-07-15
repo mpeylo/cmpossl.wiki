@@ -10,7 +10,7 @@ Prepare a zip file containing the CMP sources and documentation:
     ln -s ../../include/openssl/crmf.h crypto/crmf/
     ln -s man1 doc/apps
     ln -s man3 doc/crypto
-    zip ../CMPforOpenSSL-1.0.2.zip crypto/cmp/{cmp{,_int}.h,cmp_{???,http}.c} crypto/crmf/{crmf{,_int}.h,crmf_???.c} apps/cmp.c include/openssl/{cmp.h,crmf.h} doc/crypto/CMP_*.pod doc/apps/cmp.pod
+    zip ../CMPforOpenSSL-1.0.2.zip crypto/cmp/{cmp{,_int}.h,cmp_{???,http}.c} crypto/crmf/{crmf{,_int}.h,crmf_???.c} apps/cmp.c include/openssl/{cmp*.h,crmf.h} doc/crypto/CMP_*.pod doc/apps/cmp.pod
     cd ..
 
 Obtain the OpenSSL 1.0.2 sources you want and unpack them, for instance:
@@ -27,7 +27,7 @@ Insert the CMP sources, overwrite some meta files, and patch some other ones usi
     perl -pi~ -e "s/cms /cms cmp /" apps/Makefile
 
 Configure as usual, but add some compatibility quirks:
-* `./config no-tests shared --debug`    -Wno-discarded-qualifiers -Wno-incompatible-pointer-types    &mdash; (and/or other options)
+* `./config no-tests shared --debug -Wno-discarded-qualifiers -Wno-incompatible-pointer-types`    &mdash; (and/or other options)
 
 Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,crmf.h}`, add some dummy header files, and update various meta files:
 
@@ -37,13 +37,21 @@ Patch `apps/Makefile again`, add compatibility decls to `openssl/include/{cmp.h,
     perl -pi~ -e 's@#endif /\* !defined OSSL_HEADER_CMP_H \*/@/* BEGIN ERROR CODES */
                     #endif /* !defined OSSL_HEADER_CMP_H */@' include/openssl/cmp.h
     perl -pi -e 's@DEFINE_STACK_OF\(OSSL_CRMF_MSG\)@
+    #include <limits.h>
     #define DEFINE_STACK_OF(type) struct stack_st_##type;
     #define X509_PUBKEY_get0(x)((x)->pkey)
     #define uint64_t long
     #define ASN1_INTEGER_get_uint64(pvar, a) ((*(pvar)=ASN1_INTEGER_get(a)) != -1)
     DEFINE_STACK_OF(OSSL_CRMF_MSG)@' include/openssl/crmf.h
 
-    perl -pi -e 's@#  define OSSL_CMP_VERSION 2L@#  define OSSL_CMP_VERSION 2L
+    perl -pi -e 's@#  define OSSL_CMP_PKISTATUS_keyUpdateWarning 6@#  define OSSL_CMP_PKISTATUS_keyUpdateWarning 6
+    #  ifndef  DECLARE_ASN1_DUP_FUNCTION
+    #   define DECLARE_ASN1_DUP_FUNCTION(type) \
+               DECLARE_ASN1_DUP_FUNCTION_name(type, type)
+    #   define DECLARE_ASN1_DUP_FUNCTION_name(type, name) \
+               type *name##_dup(type *a);
+    #   define X509_NAME_set(xn, name) X509_NAME_set((xn), (X509_NAME *)(name))
+    #  endif
     # define static_ASN1_ITEM_start(itname) static const ASN1_ITEM itname##_it = {
     # define static_ASN1_SEQUENCE_END(stname) static_ASN1_SEQUENCE_END_name(stname, stname)
     # define static_ASN1_SEQUENCE_END_name(stname, tname) ;\\
