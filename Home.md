@@ -10,11 +10,14 @@ We are on the way to contribute the code to the OpenSSL project:
 - 2018-09-28: [detailed review of CRMF API by OpenSSL commiters](https://github.com/openssl/openssl/pull/7328) - finished
 - 2018-11-16: [detailed review of CRMF code by OpenSSL commiters](https://github.com/openssl/openssl/pull/7646) - finished
 - 2019-03-12: CRMF API and code merged into OpenSSL dev master
-- 2019-04-04: [CMP ASN.1 structures](https://github.com/openssl/openssl/pull/8669) - ongoing
+- 2019-04-04: [CMP ASN.1 structures](https://github.com/openssl/openssl/pull/8669) - finished
+- 2019-06-07: [CMP implementation, incremental PR chunk 4: CMP context/parameters and utilitie](https://github.com/openssl/openssl/pull/9107)
 - future: step-by-step review of 
    *  CMP API
    *  CMP library code
    *  CMP application
+
+
 
 ## How to get started?
 
