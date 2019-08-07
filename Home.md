@@ -12,12 +12,29 @@ We are on the way to contribute the code to the OpenSSL project:
 - 2019-03-12: CRMF API and code merged into OpenSSL dev master
 - 2019-04-04: [CMP ASN.1 structures](https://github.com/openssl/openssl/pull/8669) - finished
 - 2019-06-07: [chunk 4: CMP context/parameters and utilities](https://github.com/openssl/openssl/pull/9107)
-- future: step-by-step review of 
-   *  CMP API
-   *  CMP library code
-   *  CMP application
 
+### Planning of the contribution chunks
 
+Each chunk including respective portions of cmp.h and documentation (*.pod files):
+
+|chunk|LoC (est.)|short description		|affected files				|current state/planned delivery time
+| ---:	| ----: | -----------------------------	| ------------------------------	| ---------------- |
+| 	|	|**CRMF message handling**	|					||
+|1	| 138	|CRMF API			|crmf.h					|done in Mar 2019|
+|2	|1633	|CRMF code			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019|
+|	|	|**CMP message handling**	|					||
+|3	|1200	|CMP ASN.1 structures		|cmp_asn.c, cmp_int.h			|done in May 2019|
+|4	|1400	|CMP context/parameters		|cmp_ctx.c, cmp_ctx_test.c		|submitted on June 7; by mid-Aug 2019|
+|5	|1300	|CMP header and status 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|by Aug 2019|
+|6	|2100	|CMP messages			|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|by Sep 2019|
+|7	|1500	|CMP protection verification   	|cmp_vfy.c, cmp_vfy_test.c		|by Oct 2019|
+|	|	|**CMP client**			|					||
+|8	| 600	|CMP message transport via HTTP	|cmp_http.c				|by Nov 2019|
+|9	|1200	|CMP client transaction logic 	|cmp_client.c, cmp_client_test.c	|by Dec 2019|
+|10	|1500	|CMP CLI basic functionality	|cmp.c					|by Dec 2019|
+|	|	|**CLI-based tests with mock server**|					||
+|11	| 800	|CMP mock server for testing	|cmp_server.c, cmp.c			|by Jan 2020|
+|12	| 200	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by Feb 2020|
 
 ## How to get started?
 
