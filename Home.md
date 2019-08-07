@@ -2,7 +2,19 @@
 
 _CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It is a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app.
 
-## What is its current status?
+## How to get started?
+
+See our [quick start guide](Quick-Start).
+
+## How to use?
+
+The latest version of the documentation for the `openssl cmp` CLI app can be found [here](../blob/cmp/doc/man1/cmp.pod).
+
+The API documentation is in the files starting with `OSSL_CMP_` and `OSSL_CRMF_` within the [overall OpenSSL API documentation](../tree/cmp/doc/man3).
+
+## What is the current status of the project?
+
+The code is in industrial use since many years and is being extended, improved, and maintained.
 
 We are on the way to contribute the code to the OpenSSL project:
 - 2018-04-10: a [pre-announcement](https://github.com/openssl/openssl/issues/5926) has been done to the upstream OpenSSL GitHub
@@ -36,12 +48,3 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |11	| 800	|CMP mock server for testing	|cmp_server.c, cmp.c			|by Jan 2020|
 |12	| 200	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by Feb 2020|
 
-## How to get started?
-
-See our [quick start guide](Quick-Start).
-
-## How to use?
-
-The latest version of the documentation for the `openssl cmp` CLI app can be found [here](../blob/cmp/doc/man1/cmp.pod).
-
-The API documentation is in the files starting with `CMP_` and `CRMF_` within the [overall OpenSSL API documentation](../tree/cmp/doc/man3).
