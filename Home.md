@@ -37,14 +37,14 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |	|	|**CMP message handling**	|					||
 |3	|1200	|CMP ASN.1 structures		|cmp_asn.c, cmp_int.h			|done in May 2019|
 |4	|1400	|CMP context/parameters		|cmp_ctx.c, cmp_ctx_test.c		|submitted on June 7; by mid-Aug 2019|
-|5	|1300	|CMP header and status 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|by Aug 2019|
+|5	|1300	|CMP header and status 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|by mid-Sep 2019|
 |6	|2100	|CMP messages			|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|by Sep 2019|
-|7	|1500	|CMP protection verification   	|cmp_vfy.c, cmp_vfy_test.c		|by Oct 2019|
+|7	|1500	|CMP protection verification   	|cmp_vfy.c, cmp_vfy_test.c		|by mid-Oct 2019|
 |	|	|**CMP client**			|					||
-|8	| 600	|CMP message transport via HTTP	|cmp_http.c				|by Nov 2019|
-|9	|1200	|CMP client transaction logic 	|cmp_client.c, cmp_client_test.c	|by Dec 2019|
-|10	|1500	|CMP CLI basic functionality	|cmp.c					|by Dec 2019|
+|8	| 600	|CMP message transport via HTTP	|cmp_http.c				|by Oct 2019|
+|9	|1200	|CMP client transaction logic 	|cmp_client.c, cmp_client_test.c	|by mid-Nov 2019|
+|10	|1500	|CMP CLI basic functionality	|cmp.c					|by Nov 2019|
 |	|	|**CLI-based tests with mock server**|					||
-|11	| 800	|CMP mock server for testing	|cmp_server.c, cmp.c			|by Jan 2020|
-|12	| 200	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by Feb 2020|
+|11	| 800	|CMP mock server for testing	|cmp_server.c, cmp.c			|by mid-Dec 2019|
+|12	| 200	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by Dec 2019|
 
