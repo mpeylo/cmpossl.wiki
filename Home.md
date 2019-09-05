@@ -30,7 +30,7 @@ We are on the way to contribute the code to the OpenSSL project:
 Each chunk including respective portions of cmp.h and documentation (*.pod files):
 
 |chunk|LoC (est.)|short description		|affected files				|current state/planned delivery time
-| ---:	| ----: | -----------------------------	| ------------------------------	| ---------------- |
+| ---:	| ----: | -----------------------------	| ------------------------------	| ------------------------------- |
 | 	|	|**CRMF message handling**	|					||
 |1	| 138	|CRMF API			|crmf.h					|done in Mar 2019|
 |2	|1633	|CRMF code			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019|
