@@ -33,7 +33,7 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 | ---:	| ----: | -----------------------------	| ------------------------------	| ------------------------------- |
 | 	|	|**CRMF message handling**	|					||
 |1	| 138	|CRMF API			|crmf.h					|done in Mar 2019 as https://github.com/openssl/openssl/pull/7328|
-|2	|1633	|CRMF code			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019 as https://github.com/openssl/openssl/pull/7646 , fixed in https://github.com/openssl/openssl/pull/9774|
+|2	|1633	|CRMF code			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019 as https://github.com/openssl/openssl/pull/7646, fixed in https://github.com/openssl/openssl/pull/9774|
 |	|	|**CMP message handling**	|					||
 |3	|1200	|CMP ASN.1 structures		|cmp_asn.c, cmp_int.h			|done in May 2019 https://github.com/openssl/openssl/pull/8669|
 |4	|1400	|CMP context/parameters		|cmp_ctx.c, cmp_ctx_test.c		| submitted on June 7; by mid-Aug 2019 as https://github.com/openssl/openssl/pull/9107|
