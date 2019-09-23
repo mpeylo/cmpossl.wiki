@@ -29,22 +29,22 @@ We are on the way to contribute the code to the OpenSSL project:
 
 Each chunk including respective portions of cmp.h and documentation (*.pod files):
 
-|chunk|LoC (raw/ code est.)|short description		|affected files				|current state/planned delivery time
+|chunk|LoC <br/>(raw/estimated<br/>code)|short description		|affected files				|current state/planned delivery time
 | ---:	| ----: | -----------------------------	| ------------------------------	| ------------------------------- |
 | 	|	|**CRMF message handling**	|					||
-|1	| 139/39	|CRMF API			|crmf.h					|done in Mar 2019 as https://github.com/openssl/openssl/pull/7328|
-|2	|1677/414	|CRMF code			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019 as https://github.com/openssl/openssl/pull/7646, fixed in https://github.com/openssl/openssl/pull/9774|
+|1	| 139/39|CRMF API			|crmf.h					|done in Mar 2019 as https://github.com/openssl/openssl/pull/7328|
+|2	|1680/420|CRMF code			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019 as https://github.com/openssl/openssl/pull/7646<br/>fixed in https://github.com/openssl/openssl/pull/9774|
 |	|	|**CMP message handling**	|					||
-|3	|1277/313 |CMP ASN.1 structures		|cmp_asn.c, cmp_int.h			|done in May 2019 https://github.com/openssl/openssl/pull/8669|
-|4	|1400	|CMP context/parameters		|cmp_ctx.c, cmp_ctx_test.c		| submitted on June 7; by mid-Aug 2019 as https://github.com/openssl/openssl/pull/9107|
-|5	|1300	|CMP header and status 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|by mid-Sep 2019; in preparation at https://github.com/mpeylo/cmpossl/pull/184|
-|6	|2100	|CMP messages			|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|by Sep 2019|
-|7	|1500	|CMP protection verification   	|cmp_vfy.c, cmp_vfy_test.c		|by mid-Oct 2019|
+|3	|1410/360|CMP ASN.1 structures		|cmp_asn.c, cmp_int.h, cmp_asn_test.c	|done in May 2019 https://github.com/openssl/openssl/pull/8669|
+|4	|1950/650|CMP context/parameters		|cmp_ctx.c, cmp_ctx_test.c		| submitted on June 7<br/>by mid-Aug 2019 as https://github.com/openssl/openssl/pull/9107|
+|5	|1274/452|CMP header and status 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|by mid-Sep 2019<br/>in preparation at https://github.com/mpeylo/cmpossl/pull/184|
+|6	|2447/957|CMP messages			|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|by Sep 2019|
+|7	|1474/523|CMP protection verification   	|cmp_vfy.c, cmp_vfy_test.c		|by mid-Oct 2019|
 |	|	|**CMP client**			|					||
-|8	| 600	|CMP message transport via HTTP	|cmp_http.c				|by Oct 2019|
-|9	|1200	|CMP client transaction logic 	|cmp_client.c, cmp_client_test.c	|by mid-Nov 2019|
-|10	|1500	|CMP CLI basic functionality	|cmp.c					|by Nov 2019|
+|8	| 600/210|CMP message transport via HTTP	|cmp_http.c				|by Oct 2019|
+|9	|1200/440|CMP client transaction logic 	|cmp_client.c, cmp_client_test.c	|by mid-Nov 2019|
+|10	|4330/1610|CMP CLI basic functionality	|cmp.c					|by Nov 2019|
 |	|	|**CLI-based tests with mock server**|					||
-|11	| 800	|CMP mock server for testing	|cmp_server.c, cmp.c			|by mid-Dec 2019|
+|11	| 680/280|CMP mock server for testing	|cmp_server.c			|by mid-Dec 2019|
 |12	| 200	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by Dec 2019|
 
