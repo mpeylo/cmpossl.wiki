@@ -19,25 +19,21 @@ The code is in industrial use since many years and is being extended, improved, 
 We are on the way to contribute the code to the OpenSSL project:
 - 2018-04-10: a [pre-announcement](https://github.com/openssl/openssl/issues/5926) has been done to the upstream OpenSSL GitHub
 - 2018-06-30: [high-level review of code by OpenSSL commiters](https://github.com/openssl/openssl/pull/6811) (suggestions implemented)
-- 2018-09-28: [detailed review of CRMF API by OpenSSL commiters](https://github.com/openssl/openssl/pull/7328) - finished
-- 2018-11-16: [detailed review of CRMF code by OpenSSL commiters](https://github.com/openssl/openssl/pull/7646) - finished
-- 2019-03-12: CRMF API and code merged into OpenSSL dev master
-- 2019-04-04: [CMP ASN.1 structures](https://github.com/openssl/openssl/pull/8669) - finished
-- 2019-06-07: [chunk 4: CMP context/parameters and utilities](https://github.com/openssl/openssl/pull/9107)
+- 2018-ongoing: actual contribution as a series of incremental pull requests as detailed below
 
-### Planning of the contribution chunks
+### Planning and current status of the contribution chunks
 
 Each chunk including respective portions of cmp.h and documentation (*.pod files):
 
 |chunk|LoC <br/>(raw/code<br/>estimated)|short description	|affected files	|planned delivery time/current state
 | ---:	| ----: | -----------------------------	| ------------------------------	| ------------------------------- |
 | 	|	|**CRMF message handling**	|					||
-|1	| 140/40|CRMF API			|crmf.h					|done in Mar 2019 as https://github.com/openssl/openssl/pull/7328|
-|2	|1680/420|CRMF code			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019 as https://github.com/openssl/openssl/pull/7646<br/>fixed in https://github.com/openssl/openssl/pull/9774|
+|1	| 140/40|[CRMF API](https://github.com/openssl/openssl/pull/7328)			|crmf.h					|done in Mar 2019 as https://github.com/openssl/openssl/pull/7328|
+|2	|1680/420|[CRMF code](https://github.com/openssl/openssl/pull/7646)			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019 as https://github.com/openssl/openssl/pull/7646<br/>fixed in https://github.com/openssl/openssl/pull/9774|
 |	|	|**CMP message handling**	|					||
-|3	|1410/360|CMP ASN.1 structures		|cmp_asn.c, cmp_int.h, cmp_asn_test.c	|done in May 2019 as https://github.com/openssl/openssl/pull/8669|
-|4	|1950/650|CMP context/parameters		|cmp_ctx.c, cmp_ctx_test.c		|by mid-Aug 2019/<br/> submitted on June 7 as https://github.com/openssl/openssl/pull/9107<br/> done end of Sep 2019|
-|5	|1280/460|CMP header and status 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|by mid-Sep 2019/<br/>submitted on Sep 27 as https://github.com/openssl/openssl/pull/10036|
+|3	|1410/360|[CMP ASN.1 structures](https://github.com/openssl/openssl/pull/8669)		|cmp_asn.c, cmp_int.h, cmp_asn_test.c	|done in May 2019|
+|4	|1950/650|[CMP context/parameters](https://github.com/openssl/openssl/pull/9107)		|cmp_ctx.c, cmp_ctx_test.c		|done end of Sep 2019|
+|5	|1280/460|[CMP header and status](https://github.com/openssl/openssl/pull/10036) 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|submitted on Sep 27|
 |6	|2450/960|CMP messages			|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|by Sep 2019|
 |7	|1480/530|CMP protection verification   	|cmp_vfy.c, cmp_vfy_test.c		|by mid-Oct 2019|
 |	|	|**CMP client**			|					||
