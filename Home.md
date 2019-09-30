@@ -28,11 +28,11 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |chunk|LoC <br/>(raw/code<br/>estimated)|short description	|affected files	|planned delivery time/current state
 | ---:	| ----: | -----------------------------	| ------------------------------	| ------------------------------- |
 | 	|	|**CRMF message handling**	|					||
-|1	| 140/40|[CRMF API](https://github.com/openssl/openssl/pull/7328)			|crmf.h					|done in Mar 2019 as https://github.com/openssl/openssl/pull/7328|
-|2	|1680/420|[CRMF code](https://github.com/openssl/openssl/pull/7646)			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019 as https://github.com/openssl/openssl/pull/7646<br/>fixed in https://github.com/openssl/openssl/pull/9774|
+|1	| 140/40|[CRMF API](https://github.com/openssl/openssl/pull/7328)			|crmf.h					|done in Mar 2019|
+|2	|1680/420|[CRMF code](https://github.com/openssl/openssl/pull/7646)			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019,<br>fixup in [PR #9774](https://github.com/openssl/openssl/pull/9774)|
 |	|	|**CMP message handling**	|					||
 |3	|1410/360|[CMP ASN.1 structures](https://github.com/openssl/openssl/pull/8669)		|cmp_asn.c, cmp_int.h, cmp_asn_test.c	|done in May 2019|
-|4	|1950/650|[CMP context/parameters](https://github.com/openssl/openssl/pull/9107)		|cmp_ctx.c, cmp_ctx_test.c		|done end of Sep 2019|
+|4	|1950/650|[CMP context/parameters](https://github.com/openssl/openssl/pull/9107)		|cmp_ctx.c, cmp_ctx_test.c		|done in Sep 2019|
 |5	|1280/460|[CMP header and status](https://github.com/openssl/openssl/pull/10036) 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|submitted on Sep 27|
 |6	|2450/960|CMP messages			|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|by Sep 2019|
 |7	|1480/530|CMP protection verification   	|cmp_vfy.c, cmp_vfy_test.c		|by mid-Oct 2019|
