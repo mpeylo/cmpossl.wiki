@@ -33,8 +33,8 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |	|	|**CMP message handling**	|					||
 |3	|1410/360|[CMP ASN.1 structures](https://github.com/openssl/openssl/pull/8669)		|cmp_asn.c, cmp_int.h, cmp_asn_test.c	|done in May 2019|
 |4	|1950/650|[CMP context/parameters](https://github.com/openssl/openssl/pull/9107)		|cmp_ctx.c, cmp_ctx_test.c		|done in Sep 2019|
-|5	|1280/460|[CMP header and status](https://github.com/openssl/openssl/pull/10036) 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|approved in Oct 2019|
-|6	|2450/960|CMP messages			|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|preview submitted on Oct 17 2019|
+|5	|1280/460|[CMP header and status](https://github.com/openssl/openssl/pull/10036) 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|done in Oct 2019|
+|6	|2450/960|[CMP messages](https://github.com/openssl/openssl/pull/10297)|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|submitted on Oct 30 2019|
 |7	|1480/530|CMP protection verification   	|cmp_vfy.c, cmp_vfy_test.c		|by mid-Oct 2019|
 |	|	|**CMP client**			|					||
 |8	| 600/210|CMP message transport via HTTP	|cmp_http.c				|by Oct 2019|
