@@ -39,8 +39,8 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |	|	|**CMP client and mock server**	|					|           |
 |8	| 680/280|CMP mock server for testing client|cmp_server.c			|by mid-Jan 2020|
 |9	|1200/440|CMP client transaction logic	|cmp_client.c, cmp_client_test.c	|by end-Jan 2020|
-|8	| 600/210|CMP message transport via HTTP |cmp_http.c				|by mid-Feb 2019|
+|10	| 600/210|CMP message transport via HTTP |cmp_http.c				|by mid-Feb 2019|
 |	|	|**CMP CLI**			|					|           |
-|10	|4330/1610|CMP CLI (to be reduced)	|cmp.c					|by mid-Mar 2019|
+|11	|4330/1610|CMP CLI (to be reduced)	|cmp.c					|by mid-Mar 2019|
 |12	| 200	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by end-Mar 2019|
 
