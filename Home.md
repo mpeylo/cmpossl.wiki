@@ -23,6 +23,8 @@ We are on the way to contribute the code to the OpenSSL project:
 
 ### Planning and current status of the contribution chunks
 
+The plan is to integrate all of this code in OpenSSL version 3.0 (which is [announced by Q4 2020](https://www.openssl.org/blog/blog/2019/11/07/3.0-update/)).
+
 Each chunk including respective portions of cmp.h and documentation (*.pod files):
 
 |chunk|LoC <br/>(raw/code<br/>estimated)|short description	|affected files	|planned delivery time/current state
