@@ -39,7 +39,7 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |6	|2450/960|[CMP messages](https://github.com/openssl/openssl/pull/10297)|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|done in Dec 2019|
 |7	|1480/530|[CMP protection verification](https://github.com/openssl/openssl/pull/10620)|cmp_vfy.c, cmp_vfy_test.c		|submitted in Dec 2019|
 |	|	|**CMP client and mock server**	|					|           |
-|8	| 680/280|CMP mock server for testing client|cmp_server.c			|by mid-Jan 2020|
+|8	| 680/280|[CMP mock server for testing client](https://github.com/mpeylo/cmpossl/pull/201)|cmp_server.c			|Preview submitted in Dec 2019|
 |9	|1200/440|CMP client transaction logic	|cmp_client.c, cmp_client_test.c	|by end-Jan 2020|
 |10	| 600/210|CMP message transport via HTTP |cmp_http.c				|by mid-Feb 2019|
 |	|	|**CMP CLI**			|					|           |
