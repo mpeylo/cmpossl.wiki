@@ -51,11 +51,6 @@ Apart from that, the build commands are very similar to the ones given above:
 * `nmake`
 * `nmake install` (optional)
 
-### with OpenSSL 1.0.2
-
-We made sure that the CMPforOpenSSL code also builds with OpenSSL 1.0.2 (LTS).
-The details how to do this can be found on a [separate page](Build-CMP-for-OpenSSL-1.0.2).
-
 # How to use 
 
 The latest version of the documentation for the `openssl cmp` app may be found [here](../blob/cmp/doc/man1/cmp.pod).
