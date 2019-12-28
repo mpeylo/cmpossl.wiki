@@ -15,7 +15,6 @@ OPENSSL_DIR=absolute-or-relative-path-to-OpenSSL make -f Makefile_cmp
 If no `OPENSSL_DIR` is given then `/usr` is assumed in case it contains `include/openssl/`, else `.` (the current directory).
 
 The specific header files `cmp.h` and `crmf.h` can be found in `include_cmp/openssl/`.
-When compiling applications using these header files with OpenSSL 1.0.2, add to your `CFLAGS`: `-Wno-discarded-qualifiers -Wno-incompatible-pointer-types -Wno-unused-parameter`.
 
 The library can be installed system-wide using
 ```
