@@ -65,8 +65,8 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |	|	|**CMP client and generic/mock server**	|					|           |
 |8	| 680/280|[CMP server suitable for testing client](https://github.com/mpeylo/cmpossl/pull/201)|cmp_server.c			|Preview submitted in Dec 2019|
 |9	|1200/440|CMP client transaction logic	|cmp_client.c, cmp_client_test.c	|by end-Feb 2020|
-|10	| 600/210|CMP message transport via HTTP |cmp_http.c				|by end-Feb 2019|
+|10	| 600/210|CMP message transport via HTTP |cmp_http.c				|by end-Feb 2020|
 |	|	|**CMP CLI**			|					|           |
-|11	|4330/1610|CMP CLI (to be reduced)	|cmp.c					|by mid-Mar 2019|
-|12	| 200	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by end-Mar 2019|
+|11	|4330/1610|CMP CLI (to be reduced)	|cmp.c					|by mid-Mar 2020|
+|12	| 200	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by end-Mar 2020|
 
