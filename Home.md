@@ -61,7 +61,7 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |4	|1950/650|[CMP context/parameters](https://github.com/openssl/openssl/pull/9107)		|cmp_ctx.c, cmp_ctx_test.c		|done in Sep 2019|
 |5	|1280/460|[CMP header and status](https://github.com/openssl/openssl/pull/10036) 		|cmp_{hdr,status}.c, cmp_{hdr,status}_test.c	|done in Oct 2019|
 |6	|2450/960|[CMP messages](https://github.com/openssl/openssl/pull/10297)|cmp_{protect,msg}.c, cmp_{protect,msg}_test.c	|done in Dec 2019|
-|7	|1480/530|[CMP protection verification](https://github.com/openssl/openssl/pull/10620)|cmp_vfy.c, cmp_vfy_test.c		|submitted in Dec 2019, by mid-Feb 2020|
+|7	|1480/530|[CMP protection verification](https://github.com/openssl/openssl/pull/10620)|cmp_vfy.c, cmp_vfy_test.c		|done in Feb 2020|
 |	|	|**CMP client and generic/mock server**	|					|           |
 |8	| 680/280|[CMP server suitable for testing client](https://github.com/mpeylo/cmpossl/pull/201)|cmp_server.c			|Preview submitted in Dec 2019, by end-Feb 2020|
 |9	|1200/440|CMP client transaction logic	|cmp_client.c, cmp_client_test.c	|by mid-Mar 2020|
