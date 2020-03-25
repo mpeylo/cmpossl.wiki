@@ -65,7 +65,7 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |	|	|**CMP client and generic/mock server**	|					|           |
 |8	| 1100/424|[CMP server suitable for testing client](https://github.com/openssl/openssl/pull/11142)|cmp_server{,_test}.c, cmp_mock_srv.c	|done in Mar 2020|
 |9	|1200/450|[CMP client transaction logic](https://github.com/openssl/openssl/pull/11300)	|cmp_client.c, cmp_client_test.c	|done in Mar 2020|
-|10	| 190/50|[CMP client message transport via HTTP](https://github.com/openssl/openssl/pull/11404) |cmp_http.c				|by end-Mar 2020|
+|10	| 190/50|[CMP client message transport via HTTP](https://github.com/openssl/openssl/pull/11404) |cmp_http.c				|submitted on Mar 25, by end-Mar 2020|
 |	|	|**CMP CLI**			|					|           |
 |11	|3500/1350|CMP CLI (code size to be reduced)	|cmp.c					|by mid-Apr 2020|
 |12	| 690	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by end-Apr 2020|
