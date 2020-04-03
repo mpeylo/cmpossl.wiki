@@ -54,7 +54,7 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |chunk|LoC <br/>(raw/code<br/>estimated)|short description	|affected files	|planned delivery time/current state
 | ---:	| ----: | -----------------------------	| ------------------------------	| ------------------------------- |
 | 	|	|**CRMF message handling**	|					||
-|1	| 140/40|[CRMF API](https://github.com/openssl/openssl/pull/7328)			|crmf.h					|approved in Nov 2018|
+|1	| 140/40|[CRMF API](https://github.com/openssl/openssl/pull/7328)			|crmf.h					|done in Nov 2018|
 |2	|1680/420|[CRMF code](https://github.com/openssl/openssl/pull/7646)			|crmf_{asn,lib,pbm}.c, crmf_int.h	|done in Mar 2019,<br>fixup in [PR #9774](https://github.com/openssl/openssl/pull/9774)|
 |	|	|**CMP message handling**	|					||
 |3	|1410/360|[CMP ASN.1 structures](https://github.com/openssl/openssl/pull/8669)		|cmp_asn.c, cmp_int.h, cmp_asn_test.c	|done in May 2019|
@@ -67,6 +67,6 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |9	|1200/450|[CMP client transaction logic](https://github.com/openssl/openssl/pull/11300)	|cmp_client.c, cmp_client_test.c	|done in Mar 2020|
 |10	| 190/50|[CMP client message transport via HTTP](https://github.com/openssl/openssl/pull/11404) |cmp_http.c				|done on Apr 2nd 2020|
 |	|	|**CMP CLI**			|					|           |
-|11	|3500/1350|CMP CLI (code size to be reduced)	|cmp.c					|by mid-Apr 2020|
+|11	|3500/1350|[CMP client<br>command-line interface (CLI)](https://github.com/openssl/openssl/pull/11470)	|cmp.c					|submitted on Apr 3rd,<br> by mid-Apr 2020|
 |12	| 690	|CMP CLI-based high-level tests	|81-test_cmp_cli.t and test_*.csv	|by end-Apr 2020|
 
