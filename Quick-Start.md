@@ -33,7 +33,9 @@ Apart from that, the build commands are very similar to the ones given above:
 * `nmake install` (optional)
 
 
-## Simple way to build the library (not the "openssl cmp" application): dynamically linking with OpenSSL
+## Simple way to install the CMP library (not the "openssl cmp" application): dynamically linking with OpenSSL
+
+_This option is beneficial if you want to have the CMP library functionality permanently available when using, and not changing, your existing OpenSSL installation._
 
 Create standalone `libcmp` with GNU make and gcc, on Linux and Cygwin:
 ```
