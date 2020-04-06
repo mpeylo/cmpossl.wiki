@@ -4,7 +4,36 @@
 
 # How to build
 
-## Simple, fast, and more stable way: dynamically linking with OpenSSL
+## Using the patched OpenSSL sources
+
+CMPforOpenSSL can be built as part of a patched OpenSSL. The procedure is quite the same as building vanilla OpenSSL. In particular, the usual tools like `make` and a suitable C compiler are needed, plus a Perl 5 installation with the module `Text::Template` for file management scripts. For more detail see the [INSTALL](../blob/cmp/INSTALL) file.
+
+### under Linux/Cygwin
+
+In a typical Linux shell (or Cygwin under Windows), issue the following commands.
+* `cd cmpossl`
+* `./config` (add any options wanted/needed, such as `Cygwin-x86 no-shared no-tests --debug`)
+* `make`
+* `make install` (optional)
+
+If you don't want to mess up your system's OpenSSL library/application installation, you likely want to make use of the "--prefix" option for ./config, which will lead to the library/binaries/etc being installed under the folder you specify.
+
+### under Windows
+
+For a Windows native build using the Microsoft Visual C/C++ compiler `cl` and related tools like `nmake` on the command line (`cmd.exe`), some environment variables like PATH need to be set. For instance, for a normal 32-bit build on a regular 32-bit Visual Studio version 14.0 installation, this can be achieved by invoking
+* `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" x86`
+while for other architectures, replace the option `x86` by any of `amd64`, `arm`, `x86_amd64`, `x86_arm`, `amd64_x86`, or `amd64_arm`.
+
+Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for the more efficient crypto algorithm implementations. See also [NOTES.WIN](../blob/cmp/NOTES.WIN).
+
+Apart from that, the build commands are very similar to the ones given above:
+* `cd cmpossl` (the folder you cloned the cmpossl repository to) 
+* `perl Configure VC-WIN32` (or use `debug-VC-WIN32` or `VC-WIN64A` etc.; add any further options wanted/needed, such as `no-shared`, `no-threads`, and `no-tests`).
+* `nmake`
+* `nmake install` (optional)
+
+
+## Simple way to build the library (not the "openssl cmp" application): dynamically linking with OpenSSL
 
 Create standalone `libcmp` with GNU make and gcc, on Linux and Cygwin:
 ```
@@ -24,33 +53,7 @@ which copies it to `/usr/lib` and the header files to `/usr/include/openssl`.
 
 There are also the `make` targets `clean` and `uninstall`.
 
-## Alternative: patching the OpenSSL sources
-
-CMPforOpenSSL be be built as a patch of OpenSSL, such that the procedure is quite the same as with vanilla OpenSSL. In particular, the usual tools like `make` and a suitable C compiler are needed, plus a Perl 5 installation with the module `Text::Template` for file management scripts. For more detail see the [INSTALL](../blob/cmp/INSTALL) file.
-
-### under Linux/Cygwin
-
-In a typical Linux shell (or Cygwin under Windows), issue the following commands.
-* `cd cmpossl`
-* `./config` (add any options wanted/needed, such as `Cygwin-x86 no-shared no-tests --debug`)
-* `make`
-* `make install` (optional)
-
-### under Windows
-
-For a Windows native build using the Microsoft Visual C/C++ compiler `cl` and related tools like `nmake` on the command line (`cmd.exe`), some environment variables like PATH need to be set. For instance, for a normal 32-bit build on a regular 32-bit Visual Studio version 14.0 installation, this can be achieved by invoking
-* `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" x86`
-while for other architectures, replace the option `x86` by any of `amd64`, `arm`, `x86_amd64`, `x86_arm`, `amd64_x86`, or `amd64_arm`.
-
-Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for the more efficient crypto algorithm implementations. See also [NOTES.WIN](../blob/cmp/NOTES.WIN).
-
-Apart from that, the build commands are very similar to the ones given above:
-* `cd cmpossl`
-* `perl Configure VC-WIN32` (or use `debug-VC-WIN32` or `VC-WIN64A` etc.; add any further options wanted/needed, such as `no-shared`, `no-threads`, and `no-tests`).
-* `nmake`
-* `nmake install` (optional)
-
-# How to use 
+# How to use the "openssl cmp" app
 
 The latest version of the documentation for the `openssl cmp` app may be found [here](../blob/cmp/doc/man1/cmp.pod).
 
@@ -67,7 +70,7 @@ Let's unpack it and enter the directory produced this way:
 ## Typical use cases
 
 In preparation for conveniently executing the following examples, let's set some shell environment variables:
-* `export PATH=../apps:$PATH`    &mdash; incase the `openssl` CLI is not installed, make it directly usable from the EJBCA_AWS directory
+* `export PATH=YOURPATH/openssl/apps:$PATH`    &mdash; incase the `openssl` CLI is not installed, make it directly usable from the source directory you built it in. Note that you only want to make this an permanent part of your $PATH in case you always want to use this particular binary when you invoke "openssl".
 * `export OPENSSL_CONF=cmp.cnf`  &mdash; prepare to use the given configuration; alternatively, give `-config cmp.cnf` as CLI argument to each invocation of `openssl cmp`. See also the relevant section on configuration file in doc/man1/cmp.pod.
 * if you are in need of using an HTTP proxy, you can set it in the configuration file or give it using the -proxy option on the command line (proxy not yet supported for TLS-protected HTTP transfer, CRL downloading, or OSCP)
 
