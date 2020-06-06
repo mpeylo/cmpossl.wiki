@@ -68,5 +68,5 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |10	| 190/50|[CMP client message transport via HTTP](https://github.com/openssl/openssl/pull/11404) |cmp_http.c				|done in Apr 2020|
 |	|	|**CMP CLI**			|					|           |
 |11	|3300/1300|[CMP client<br>command-line interface (CLI)](https://github.com/openssl/openssl/pull/11470)	|cmp.c					|done in May 2020|
-|12	| 690	|[CMP CLI-based high-level tests](https://github.com/openssl/openssl/pull/11998)	|81-test_cmp_cli.t and test_*.csv	|by end-May 2020|
+|12	|8000/1050|[CMP CLI-based high-level tests](https://github.com/openssl/openssl/pull/11998)	|81-test_cmp_cli.t and test_*.csv	|by end-May 2020|
 
