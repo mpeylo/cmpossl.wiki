@@ -1,6 +1,6 @@
 ## What is cmpossl?
 
-_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It is a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app. It is currently integrated in the OpenSSL 3.0 release planned to be released in late 2020.
+_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It is a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app. It has been integrated in the OpenSSL 3.0 release planned to be released in late 2020.
 
 The implementation covers all commonly used types of CMP messages. It so far supports:
 ```
@@ -68,5 +68,5 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |10	| 190/50|[CMP client message transport via HTTP](https://github.com/openssl/openssl/pull/11404) |cmp_http.c				|done in Apr 2020|
 |	|	|**CMP CLI**			|					|           |
 |11	|3300/1300|[CMP client<br>command-line interface (CLI)](https://github.com/openssl/openssl/pull/11470)	|cmp.c					|done in May 2020|
-|12	|8000/1050|[CMP CLI-based high-level tests](https://github.com/openssl/openssl/pull/11998)	|81-test_cmp_cli.t and test_*.csv	|by end-May 2020|
+|12	|8000/1050|[CMP CLI-based high-level tests](https://github.com/openssl/openssl/pull/11998)	|81-test_cmp_cli.t and test_*.csv	|done in June 2020|
 
