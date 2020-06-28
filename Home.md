@@ -1,6 +1,10 @@
 ## What is cmpossl?
 
-_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It is a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app. It has been integrated in the OpenSSL 3.0 release planned to be released in late 2020.
+_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It has been set up as a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app.
+
+In June 2020 its upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) has been finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release. 
+OpenSSL 3.0, officially including this CMP implementation, is [planned to be released in late 2020](https://www.openssl.org/policies/releasestrat.html). 
+By that time there is the opportunity to try out this implementation and provide early feedback that may lead to improvements becoming part of the release.
 
 The implementation covers all commonly used types of CMP messages. It so far supports:
 ```
@@ -40,16 +44,13 @@ The API documentation is in the files starting with `OSSL_CMP_` and `OSSL_CRMF_`
 
 The code is in industrial use since many years and is being extended, improved, and maintained.
 
-We are on the way to contribute the code to the OpenSSL project:
+We meanwhile have finished contributing the code to the OpenSSL project:
 - 2018-04-10: a [pre-announcement](https://github.com/openssl/openssl/issues/5926) has been done to the upstream OpenSSL GitHub
 - 2018-06-30: [high-level review of code by OpenSSL commiters](https://github.com/openssl/openssl/pull/6811) (suggestions implemented)
-- 2018-ongoing: actual contribution as a series of incremental pull requests as detailed below
+- mid-2018 to mid-2020: actual contribution as a series of incremental pull requests as detailed below,
+integrating all code, test, and documentation in OpenSSL version 3.0 (which is [announced by Q4 2020](https://www.openssl.org/blog/blog/2019/11/07/3.0-update/)).
 
-### Planning and current status of the contribution chunks
-
-The plan is to integrate all of this code in OpenSSL version 3.0 (which is [announced by Q4 2020](https://www.openssl.org/blog/blog/2019/11/07/3.0-update/)).
-
-Each chunk including respective portions of cmp.h and documentation (*.pod files):
+Each chunk including respective portions of `cmp.h` and documentation (`*.pod` files):
 
 |chunk|LoC <br/>(raw/code<br/>estimated)|short description	|affected files	|planned delivery time/current state
 | ---:	| ----: | -----------------------------	| ------------------------------	| ------------------------------- |
@@ -70,3 +71,5 @@ Each chunk including respective portions of cmp.h and documentation (*.pod files
 |11	|3300/1300|[CMP client<br>command-line interface (CLI)](https://github.com/openssl/openssl/pull/11470)	|cmp.c					|done in May 2020|
 |12	|8000/1050|[CMP CLI-based high-level tests](https://github.com/openssl/openssl/pull/11998)	|81-test_cmp_cli.t and test_*.csv	|done in June 2020|
 
+As of summer 2020, we are further polishing the CMP and CRMF implementation along with other improvements of OpenSSL,
+for instance towards supporting the new [crypto provider architecture](https://www.openssl.org/docs/OpenSSLStrategicArchitecture.html).
