@@ -4,9 +4,10 @@
 
 # How to build
 
-## Using the patched OpenSSL sources
+## Using the sources integrated with OpenSSL since the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release
 
-CMPforOpenSSL can be built as part of a patched OpenSSL. The procedure is quite the same as building vanilla OpenSSL. In particular, the usual tools like `make` and a suitable C compiler are needed, plus a Perl 5 installation with the module `Text::Template` for file management scripts. For more detail see the [INSTALL](../blob/cmp/INSTALL) file.
+CMPforOpenSSL can be built as part of a recent branch of OpenSSL, for instance our [cmp branch](https://github.com/mpeylo/cmpossl). 
+Then the procedure is the same as building vanilla OpenSSL. In particular, the usual tools like `make` and a suitable C compiler are needed, plus a Perl 5 installation with the module `Text::Template` for file management scripts. For more detail see the [INSTALL.md](../../blob/cmp/INSTALL.md) file.
 
 ### under Linux/Cygwin
 
@@ -24,7 +25,7 @@ For a Windows native build using the Microsoft Visual C/C++ compiler `cl` and re
 * `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" x86`
 while for other architectures, replace the option `x86` by any of `amd64`, `arm`, `x86_amd64`, `x86_arm`, `amd64_x86`, or `amd64_arm`.
 
-Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for the more efficient crypto algorithm implementations. See also [NOTES.WIN](../blob/cmp/NOTES.WIN).
+Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for the more efficient crypto algorithm implementations. See also [NOTES.WIN](../../blob/cmp/NOTES.WIN).
 
 Apart from that, the build commands are very similar to the ones given above:
 * `cd cmpossl` (the folder you cloned the cmpossl repository to) 
@@ -33,9 +34,10 @@ Apart from that, the build commands are very similar to the ones given above:
 * `nmake install` (optional)
 
 
-## Simple way to install the CMP library (not the "openssl cmp" application): dynamically linking with OpenSSL
+## Using the standalone CMP library (not including the "openssl cmp" application) dynamically linked with OpenSSL v1.1.1
 
-_This option is beneficial if you want to have the CMP library functionality permanently available when using, and not changing, your existing OpenSSL installation._
+_This option is beneficial if you want/need to use the CMP library functionality with your existing OpenSSL v1.1.x installation._
+_Note that this variant of CMPforOpenSSL is not fully updated with recent improvements done on the OpenSSL master for release with OpenSSL 3.0.0._
 
 Create standalone `libcmp` with GNU make and gcc, on Linux and Cygwin:
 ```
@@ -57,7 +59,7 @@ There are also the `make` targets `clean` and `uninstall`.
 
 # How to use the "openssl cmp" app
 
-The latest version of the documentation for the `openssl cmp` app may be found [here](../blob/cmp/doc/man1/cmp.pod).
+The latest version of the documentation for the `openssl cmp` app may be found [here](../../blob/cmp/doc/man1/openssl-cmp.pod).
 
 <!--
 ## with the EJBCA AWS instance test CA by [PrimeKey](https://www.primekey.com/)
@@ -73,7 +75,7 @@ Let's unpack it and enter the directory produced this way:
 
 In preparation for conveniently executing the following examples, let's set some shell environment variables:
 * `export PATH=YOURPATH/openssl/apps:$PATH`    &mdash; incase the `openssl` CLI is not installed, make it directly usable from the source directory you built it in. Note that you only want to make this an permanent part of your $PATH in case you always want to use this particular binary when you invoke "openssl".
-* `export OPENSSL_CONF=cmp.cnf`  &mdash; prepare to use the given configuration; alternatively, give `-config cmp.cnf` as CLI argument to each invocation of `openssl cmp`. See also the relevant section on configuration file in doc/man1/cmp.pod.
+* `export OPENSSL_CONF=cmp.cnf`  &mdash; prepare to use the given configuration; alternatively, give `-config cmp.cnf` as CLI argument to each invocation of `openssl cmp`. See also the information on configuration files in [doc/man1/openssl-cmp.pod](../../blob/cmp/doc/man1/openssl-cmp.pod).
 * if you are in need of using an HTTP proxy, you can set it in the configuration file or give it using the -proxy option on the command line (proxy not yet supported for TLS-protected HTTP transfer, CRL downloading, or OSCP)
 
 ### Initially enroll a certificate
