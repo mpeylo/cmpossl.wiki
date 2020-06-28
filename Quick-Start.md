@@ -61,7 +61,19 @@ There are also the `make` targets `clean` and `uninstall`.
 
 The latest version of the documentation for the `openssl cmp` is meanwhile [part of the OpenSSL app documentation](../../blob/cmp/doc/man1/openssl-cmp.pod).
 
-[Simple examples using the default OpenSSL configuration file](https://github.com/mpeylo/cmpossl/blob/cmp/doc/man1/openssl-cmp.pod#simple-examples-using-the-default-openssl-configuration-file) may be found there.
+[Simple examples using the default OpenSSL configuration file](../../blob/cmp/doc/man1/openssl-cmp.pod#simple-examples-using-the-default-openssl-configuration-file) may be found there.
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!--
 ## with the EJBCA AWS instance test CA by [PrimeKey](https://www.primekey.com/)
