@@ -57,9 +57,11 @@ which copies it to `/usr/lib` and the header files to `/usr/include/openssl`.
 
 There are also the `make` targets `clean` and `uninstall`.
 
-# How to use the "openssl cmp" app
+# How to use the `openssl cmp` CLI application
 
 The latest version of the documentation for the `openssl cmp` app may be found [here](../../blob/cmp/doc/man1/openssl-cmp.pod).
+
+[Simple examples using the default OpenSSL configuration file](https://github.com/mpeylo/cmpossl/blob/cmp/doc/man1/openssl-cmp.pod#simple-examples-using-the-default-openssl-configuration-file) may be found there.
 
 <!--
 ## with the EJBCA AWS instance test CA by [PrimeKey](https://www.primekey.com/)
@@ -69,7 +71,6 @@ The repository contains a zip file that contains a convenient default configurat
 Let's unpack it and enter the directory produced this way:
 * `unzip test/cmp-test/EJBCA_AWS.zip`
 * `cd EJBCA_AWS`
--->
 
 ## Typical use cases
 
@@ -113,4 +114,4 @@ Note: HTTP Proxy support not yet available for CRL/OCSP options.
 ### Option: use TLS for encrypting the channel to the server
 
 * `openssl cmp -section tls`   &mdash; use TLS in `ir` transaction
-
+-->
