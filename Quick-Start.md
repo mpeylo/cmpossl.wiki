@@ -25,7 +25,7 @@ For a Windows native build using the Microsoft Visual C/C++ compiler `cl` and re
 * `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" x86`
 while for other architectures, replace the option `x86` by any of `amd64`, `arm`, `x86_amd64`, `x86_arm`, `amd64_x86`, or `amd64_arm`.
 
-Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for the more efficient crypto algorithm implementations. See also [NOTES.WIN](../blob/cmp/NOTES.WIN).
+Optionally the Netwide Assembler [`nasm`](http://www.nasm.us/) may be used for the more efficient crypto algorithm implementations. See also [NOTES-Windows.txt](../blob/cmp/NOTES-Windows.txt).
 
 Apart from that, the build commands are very similar to the ones given above:
 * `cd cmpossl` (the folder you cloned the cmpossl repository to) 
