@@ -1,9 +1,9 @@
 ## What is cmpossl?
 
-_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It has been set up as a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app.
+_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It had been set up as a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app.
 
 In June 2020 its upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) has been finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release. 
-OpenSSL 3.0, officially including this CMP implementation, is [planned to be released in late 2020](https://www.openssl.org/policies/releasestrat.html). 
+OpenSSL 3.0, officially including this CMP implementation, [was planned to be released in late 2020](https://www.openssl.org/policies/releasestrat.html) but it looks like the release will take until late 2021.
 By that time there is the opportunity to try out this implementation and provide early feedback that may lead to improvements becoming part of the release.
 
 The implementation covers all commonly used types of CMP messages. It so far supports:
@@ -36,7 +36,7 @@ See our [quick start guide](Quick-Start).
 
 ## How to use?
 
-The latest version of the documentation for the `openssl cmp` CLI app can be found [here](../blob/cmp/doc/man1/openssl-cmp.pod).
+A rather current version of the documentation for the `openssl cmp` CLI app can be found [online](../blob/cmp/doc/man1/openssl-cmp.pod).
 
 The API documentation is in the files starting with `OSSL_CMP_` and `OSSL_CRMF_` within the [overall OpenSSL API documentation](../tree/cmp-dev/doc/man3).
 
@@ -71,5 +71,5 @@ Each chunk including respective portions of `cmp.h` and documentation (`*.pod` f
 |11	|3300/1300|[CMP client<br>command-line interface (CLI)](https://github.com/openssl/openssl/pull/11470)	|cmp.c					|done in May 2020|
 |12	|8000/1050|[CMP CLI-based high-level tests](https://github.com/openssl/openssl/pull/11998)	|81-test_cmp_cli.t and test_*.csv	|done in June 2020|
 
-As of summer 2020, we are further polishing the CMP and CRMF implementation along with other improvements of OpenSSL,
-for instance towards supporting the new [crypto provider architecture](https://www.openssl.org/docs/OpenSSLStrategicArchitecture.html).
+As of spring 2021, we are further polishing the CMP and CRMF implementation along with other improvements of OpenSSL,
+for instance regarding general certificate handling, HTTP connections, and the new [crypto provider architecture](https://www.openssl.org/docs/OpenSSLStrategicArchitecture.html).
