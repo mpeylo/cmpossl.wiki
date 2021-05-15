@@ -71,5 +71,5 @@ Each chunk including respective portions of `cmp.h` and documentation (`*.pod` f
 |11	|3300/1300|[CMP client<br>command-line interface (CLI)](https://github.com/openssl/openssl/pull/11470)	|cmp.c					|done in May 2020|
 |12	|8000/1050|[CMP CLI-based high-level tests](https://github.com/openssl/openssl/pull/11998)	|81-test_cmp_cli.t and test_*.csv	|done in June 2020|
 
-As of spring 2021, we are further polishing the CMP and CRMF implementation along with other improvements of OpenSSL,
-for instance regarding general certificate handling, HTTP connections, and the new [crypto provider architecture](https://www.openssl.org/docs/OpenSSLStrategicArchitecture.html).
+As of spring 2021, we have further polished the CMP and CRMF implementation along with other improvements of OpenSSL,
+for instance regarding general certificate handling, [improved HTTP connections](https://github.com/openssl/openssl/pull/15053), and the new [crypto provider architecture](https://www.openssl.org/docs/OpenSSLStrategicArchitecture.html).
