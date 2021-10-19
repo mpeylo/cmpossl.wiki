@@ -2,9 +2,9 @@
 
 _CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It had been set up as a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app.
 
-In June 2020 its upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) has been finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release. 
-OpenSSL 3.0, officially including this CMP implementation, [was planned to be released in late 2020](https://www.openssl.org/policies/releasestrat.html) but it looks like the release will take until late 2021.
-By that time there is the opportunity to try out this implementation and provide early feedback that may lead to improvements becoming part of the release.
+In June 2020 its upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) was finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release. 
+OpenSSL 3.0 officially includes this CMP implementation and [has been released in September 2021](https://www.openssl.org/blog/blog/2021/09/07/OpenSSL3.Final/).
+<!--By that time there is the opportunity to try out this implementation and provide early feedback that may lead to improvements becoming part of the release.-->
 
 The implementation covers all commonly used types of CMP messages. It so far supports:
 ```
