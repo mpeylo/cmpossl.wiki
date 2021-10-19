@@ -1,12 +1,12 @@
 ## What is cmpossl?
 
-_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712). It had been set up as a git fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app.
+_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712).
 
-In June 2020 its upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) was finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release. 
-OpenSSL 3.0 officially includes this CMP implementation and [has been released in September 2021](https://www.openssl.org/blog/blog/2021/09/07/OpenSSL3.Final/).
-<!--By that time there is the opportunity to try out this implementation and provide early feedback that may lead to improvements becoming part of the release.-->
+This project repository is no more actively maintained.
 
-The implementation covers all commonly used types of CMP messages. It so far supports:
+## Scope
+
+The implementation covers all commonly used types of CMP messages. It supports:
 ```
          ir       [0]  CertReqMessages,        --Initialization Request
          ip       [1]  CertRepMessage,         --Initialization Response
@@ -30,6 +30,20 @@ The implementation covers all commonly used types of CMP messages. It so far sup
          pollRep  [26] PollRepContent          --Polling response
 ```
 
+## Successor activity
+
+Development of the core functionality has become part of [OpenSSL](https://github.com/openssl/openssl).<br>
+Based on it, there is meanwhile also a more high-level library available as open-source, the [https://github.com/siemens/gencmpclient](genCMPClient).
+
+## History
+
+The project was set up as a fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app.<br>
+In June 2020 its upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) was finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release.<br>
+OpenSSL 3.0 officially includes this CMP implementation and [has been released in September 2021](https://www.openssl.org/blog/blog/2021/09/07/OpenSSL3.Final/).
+<!--By that time there is the opportunity to try out this implementation and provide early feedback that may lead to improvements becoming part of the release.-->
+
+
+<!--
 ## How to get started?
 
 See our [quick start guide](Quick-Start).
@@ -73,3 +87,4 @@ Each chunk including respective portions of `cmp.h` and documentation (`*.pod` f
 
 As of spring 2021, we have further polished the CMP and CRMF implementation along with other improvements of OpenSSL,
 for instance regarding general certificate handling, [improved HTTP connections](https://github.com/openssl/openssl/pull/15053), and the new [crypto provider architecture](https://www.openssl.org/docs/OpenSSLStrategicArchitecture.html).
+-->
