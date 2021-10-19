@@ -1,15 +1,19 @@
-# How to obtain
+## This page has become obsolete and is retained only for backward reference purposes.
+## Please use instead the CMP integration in  [OpenSSL](https://github.com/openssl/openssl) or
+## the more high-level CMP client library called [https://github.com/siemens/gencmpclient](genCMPClient).
+
+## How to obtain
 
 `git clone https://github.com/mpeylo/cmpossl.git`
 
-# How to build
+## How to build
 
-## Using the sources integrated with OpenSSL since the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release
+### Using the sources integrated with OpenSSL since the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release
 
 CMPforOpenSSL can be built as part of a recent branch of OpenSSL, for instance our [cmp branch](https://github.com/mpeylo/cmpossl). 
 Then the procedure is the same as building vanilla OpenSSL. In particular, the usual tools like `make` and a suitable C compiler are needed, plus a Perl 5 installation with the module `Text::Template` for file management scripts. For more detail see the [INSTALL.md](../blob/cmp/INSTALL.md) file.
 
-### under Linux/Cygwin
+#### under Linux/Cygwin
 
 In a typical Linux shell (or Cygwin under Windows), issue the following commands.
 * `cd cmpossl`
@@ -19,7 +23,7 @@ In a typical Linux shell (or Cygwin under Windows), issue the following commands
 
 If you don't want to mess up your system's OpenSSL library/application installation, you likely want to make use of the "--prefix" option for ./config, which will lead to the library/binaries/etc being installed under the folder you specify.
 
-### under Windows
+#### under Windows
 
 For a Windows native build using the Microsoft Visual C/C++ compiler `cl` and related tools like `nmake` on the command line (`cmd.exe`), some environment variables like PATH need to be set. For instance, for a normal 32-bit build on a regular 32-bit Visual Studio version 14.0 installation, this can be achieved by invoking
 * `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" x86`
@@ -34,7 +38,7 @@ Apart from that, the build commands are very similar to the ones given above:
 * `nmake install` (optional)
 
 
-## Using the standalone CMP library (not including the "openssl cmp" application) dynamically linked with OpenSSL v1.1.1
+### Using the standalone CMP library (not including the "openssl cmp" application) dynamically linked with OpenSSL v1.1.1
 
 _This option is beneficial if you want/need to use the CMP library functionality with your existing OpenSSL v1.1.x installation._
 _Note that this variant of CMPforOpenSSL is not fully updated with recent improvements done on the OpenSSL master for release with OpenSSL 3.0.0._
@@ -57,7 +61,7 @@ which copies it to `/usr/lib` and the header files to `/usr/include/openssl`.
 
 There are also the `make` targets `clean` and `uninstall`.
 
-# How to use the `openssl cmp` CLI application
+### How to use the `openssl cmp` CLI application
 
 The latest version of the documentation for the `openssl cmp` is meanwhile [part of the OpenSSL app documentation](../blob/cmp/doc/man1/openssl-cmp.pod).
 
