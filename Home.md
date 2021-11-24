@@ -1,8 +1,10 @@
 ## What is cmpossl?
 
-_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712).
+_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712) based on [OpenSSL](https://github.com/openssl/openssl).
 
-This project repository is no more actively maintained.
+This project repository has started as a fork of OpenSSL. 
+After contributing the CMP implementation to OpenSSL 3.0 and its release in 2021, 
+the fork has been replaced by a [CMP and HTTP abstraction layer library based on OpenSSL](https://github.com/mpeylo/cmpossl/#readme).
 
 ## Scope
 
@@ -30,7 +32,7 @@ The implementation covers all commonly used types of CMP messages. It supports:
          pollRep  [26] PollRepContent          --Polling response
 ```
 
-## Successor activity
+## Related activity
 
 Development of the core functionality has become part of [OpenSSL](https://github.com/openssl/openssl).<br>
 Based on it, there is meanwhile also a more high-level library available as open-source, the [https://github.com/siemens/gencmpclient](genCMPClient).
