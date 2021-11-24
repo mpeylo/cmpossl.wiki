@@ -1,6 +1,6 @@
-## OpenSSL version 1.0.2 has reached end of maintenance in December 2019.
-### Please move on to OpenSSL 1.1.1 which currently is the only officially supported version.
-### This page has become obsolete and is retained only for backward reference purposes.
+### **Note:** OpenSSL version 1.0.2 has reached end of maintenance in December 2019.<br> Please move on to OpenSSL 1.1.1, or even better 3.0, which currently are the officially supported versions.
+
+## The below contents have become obsolete and are retained only for backward reference purposes.<br> Please use instead the general [README](https://github.com/mpeylo/cmpossl/#readme), which is still valid for use with OpenSSL 1.0.2.
 
 **Warning**: despite the bulky compatibility quirks given below, recent CMPforOpenSSL versions likely may not build fully with OpenSSL 1.0.2 using this procedure, and the CLI (`apps/cmp.c`) will not work. Better use the standalone build described in [Simple, fast, and more stable way: dynamically linking with OpenSSL](Quick-Start#simple-fast-and-more-stable-way-dynamically-linking-with-openssl).
 
