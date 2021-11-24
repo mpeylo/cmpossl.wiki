@@ -1,4 +1,4 @@
-## The below contents have become obsolete and are retained only for backward reference purposes.<br> Please refer instead to the [README of this CMP and HTTP abstraction layer library](https://github.com/mpeylo/cmpossl/#readme).<br> You may also directly use the CMP implementation integrated in [OpenSSL](https://github.com/openssl/openssl), or<br> the more high-level CMP client library called [https://github.com/siemens/gencmpclient](genCMPClient).
+## The below contents have become obsolete and are retained only for backward reference purposes.<br> Please refer instead to the [README of this CMP and HTTP abstraction layer library](https://github.com/mpeylo/cmpossl/#readme).<br> You may also directly use the CMP implementation integrated in [OpenSSL](https://github.com/openssl/openssl), or<br> the more high-level CMP client library called [genCMPClient](https://github.com/siemens/gencmpclient).
 
 ## How to obtain
 
