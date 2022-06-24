@@ -35,7 +35,7 @@ The implementation covers all commonly used types of CMP messages. It supports:
 ## Related activity
 
 Development of the core functionality has become part of [OpenSSL](https://github.com/openssl/openssl).<br>
-Based on it, there is meanwhile also a more high-level library available as open-source, the [https://github.com/siemens/gencmpclient](genCMPClient).
+Based on it, there is meanwhile also a more high-level library available as open-source, the [genCMPClient](https://github.com/siemens/gencmpclient).
 
 ## History
 
