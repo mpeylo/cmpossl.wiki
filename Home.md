@@ -2,9 +2,9 @@
 
 _CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712) based on [OpenSSL](https://github.com/openssl/openssl).
 
-This project repository has started as a fork of OpenSSL. 
-After contributing the CMP implementation to OpenSSL 3.0 and its release in 2021, 
-the fork has been replaced by a [CMP and HTTP abstraction layer library based on OpenSSL](https://github.com/mpeylo/cmpossl/#readme).
+This project repository started as a fork of OpenSSL and was used to contribute the CMP implementation to OpenSSL 3.0, released in 2021.
+The fork has been replaced by a [CMP and HTTP abstraction layer library based on OpenSSL](https://github.com/mpeylo/cmpossl/#readme)
+that is still usable for obtaining a CMP implementation based on OpenSSL 1.x.
 
 ## Scope
 
@@ -39,8 +39,8 @@ Based on it, there is meanwhile also a more high-level library available as open
 
 ## History
 
-The project was set up as a fork of OpenSSL adding an RFC compliant implementation including a CMP client library with API and a command-line interface (CLI) app.<br>
-In June 2020 its upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) was finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release.<br>
+The repository was set up in early 2017 as a fork of OpenSSL 1.1.1-dev. It added a CMP client implementation consisting of an extension of the crypto library and a command-line interface (CLI) app. The goal was to contribute the implementation upstream to OpenSSL.<br>
+In June 2020 the upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) was finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release.<br>
 OpenSSL 3.0 officially includes this CMP implementation and [has been released in September 2021](https://www.openssl.org/blog/blog/2021/09/07/OpenSSL3.Final/).
 <!--By that time there is the opportunity to try out this implementation and provide early feedback that may lead to improvements becoming part of the release.-->
 
