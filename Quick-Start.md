@@ -1,8 +1,17 @@
-## The below contents have become obsolete and are retained only for backward reference purposes.<br> Please refer instead to the [README of this CMP and HTTP abstraction layer library](https://github.com/mpeylo/cmpossl/#readme).<br> You may also directly use the CMP implementation integrated in [OpenSSL](https://github.com/openssl/openssl), or<br> the more high-level CMP client library called [genCMPClient](https://github.com/siemens/gencmpclient).
+## The below contents have become obsolete and are retained only for backward reference purposes.
+
+Please refer instead to the [README of this CMP and HTTP abstraction layer library](https://github.com/mpeylo/cmpossl/#readme).<br> You may also directly use the CMP implementation integrated in [OpenSSL](https://github.com/openssl/openssl), or<br> the more high-level CMP client library called [genCMPClient](https://github.com/siemens/gencmpclient).
+
 
 ## How to obtain
 
+<span style="color: gray;">
+
 `git clone https://github.com/mpeylo/cmpossl.git`
+
+</span>
+
+<span style="color: gray;">
 
 ## How to build
 
@@ -123,3 +132,5 @@ Note: HTTP Proxy support not yet available for CRL/OCSP options.
 
 * `openssl cmp -section tls`   &mdash; use TLS in `ir` transaction
 -->
+
+</span>
