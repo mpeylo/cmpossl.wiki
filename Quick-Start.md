@@ -61,15 +61,9 @@ There are also the `make` targets `clean` and `uninstall`.
 
 ### How to use the `openssl cmp` CLI application
 
-The latest version of the documentation for the `openssl cmp` is meanwhile [part of the OpenSSL app documentation](../blob/cmp/doc/man1/openssl-cmp.pod).
+The latest version of the documentation for the `openssl cmp` is meanwhile [part of the OpenSSL app documentation](https://www.openssl.org/docs/manmaster/man1/openssl-cmp.html).
 
-[Simple examples using the default OpenSSL configuration file](../blob/cmp/doc/man1/openssl-cmp.pod#simple-examples-using-the-default-openssl-configuration-file) may be found there.
-
-
-
-
-
-
+[Simple examples using the default OpenSSL configuration file](https://www.openssl.org/docs/manmaster/man1/openssl-cmp.html#Simple-examples-using-the-default-OpenSSL-configuration-file may be found there.
 
 
 
