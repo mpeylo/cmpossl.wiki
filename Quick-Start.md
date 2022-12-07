@@ -1,6 +1,9 @@
-This page used to provide contents have become obsolete. It is retained [there](Quick-start---outdated-content) for historic reference purposes.
+This page used to provide contents that has become obsolete. It is retained [over there](Quick-start---outdated-content) for historic reference purposes.
 
-Please directly use the CMP implementation integrated in [OpenSSL](https://github.com/openssl/openssl)<br> or the more high-level CMP client library called [genCMPClient](https://github.com/siemens/gencmpclient).
+### Where to find most current documentation
+
+Please directly use the CMP implementation integrated in [OpenSSL](https://github.com/openssl/openssl)<br> 
+or the more high-level CMP client library called [genCMPClient](https://github.com/siemens/gencmpclient).
 
 You may also refer to the [README of this CMP and HTTP abstraction layer library](https://github.com/mpeylo/cmpossl/#readme).
 
