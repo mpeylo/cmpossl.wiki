@@ -1,6 +1,9 @@
 ## What is cmpossl?
 
-_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712) based on [OpenSSL](https://github.com/openssl/openssl).
+_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), [RFC 6712](https://tools.ietf.org/html/rfc6712),
+[CMP Updates](https://www.rfc-editor.org/rfc/rfc9480), and the 
+[Lightweight CMP Profile (LCMPP)](https://www.rfc-editor.org/rfc/rfc9483),
+based on [OpenSSL](https://github.com/openssl/openssl).
 
 This project repository started as a fork of OpenSSL and was used to contribute the CMP implementation to OpenSSL 3.0, released in 2021.
 The fork has been replaced by a [CMP and HTTP abstraction layer library based on OpenSSL](https://github.com/mpeylo/cmpossl/#readme)
