@@ -5,9 +5,11 @@ which the updates defined in [CMP Updates](https://www.rfc-editor.org/rfc/rfc948
 [Lightweight CMP Profile (LCMPP)](https://www.rfc-editor.org/rfc/rfc9483),
 based on [OpenSSL](https://github.com/openssl/openssl).
 
+<!--
 This project repository started as a fork of OpenSSL and was used to contribute the initial CMP implementation to OpenSSL 3.0, released in 2021.
 The fork was replaced by a [CMP and HTTP abstraction layer library based on OpenSSL](https://github.com/mpeylo/cmpossl/#readme),
 which was used for obtaining a current CMP implementation while using OpenSSL before version 3.5.
+-->
 
 ## Scope
 
