@@ -1,13 +1,13 @@
 ## What is cmpossl?
 
-_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), [RFC 6712](https://tools.ietf.org/html/rfc6712),
-[CMP Updates](https://www.rfc-editor.org/rfc/rfc9480), and the 
+_CMPforOpenSSL_, or short _cmpossl_, is an implementation of the _Certificate Management Protocol (CMP)_ version 2, defined in [RFC 4210](https://tools.ietf.org/html/rfc4210), [RFC 4211](https://tools.ietf.org/html/rfc4211), and [RFC 6712](https://tools.ietf.org/html/rfc6712),
+which the updates defined in [CMP Updates](https://www.rfc-editor.org/rfc/rfc9480) and the 
 [Lightweight CMP Profile (LCMPP)](https://www.rfc-editor.org/rfc/rfc9483),
 based on [OpenSSL](https://github.com/openssl/openssl).
 
-This project repository started as a fork of OpenSSL and was used to contribute the CMP implementation to OpenSSL 3.0, released in 2021.
-The fork has been replaced by a [CMP and HTTP abstraction layer library based on OpenSSL](https://github.com/mpeylo/cmpossl/#readme)
-that is still usable for obtaining a CMP implementation based on OpenSSL 1.x.
+This project repository started as a fork of OpenSSL and was used to contribute the initial CMP implementation to OpenSSL 3.0, released in 2021.
+The fork was replaced by a [CMP and HTTP abstraction layer library based on OpenSSL](https://github.com/mpeylo/cmpossl/#readme)
+which was for obtaining a CMP implementation based on OpenSSL 1.x.
 
 ## Scope
 
@@ -37,16 +37,17 @@ The implementation covers all commonly used types of CMP messages. It supports:
 
 ## Related activity
 
-Development of the core functionality has become part of [OpenSSL](https://github.com/openssl/openssl).<br>
-Based on it, there is meanwhile also a more high-level library available as open-source, the [genCMPClient](https://github.com/siemens/gencmpclient).
+Development of the core functionality has become part of the [OpenSSL library](https://github.com/openssl/openssl).<br>
+There is meanwhile also a more high-level open-source library available, the [genCMPClient](https://github.com/siemens/gencmpclient).
 
 ## History
 
-The repository was set up in early 2017 as a fork of OpenSSL 1.1.1-dev. It added a CMP client implementation consisting of an extension of the crypto library and a command-line interface (CLI) app. The goal was to contribute the implementation upstream to OpenSSL.<br>
-In June 2020 the upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) was finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release.<br>
+* The repository was set up in early 2017 as a fork of OpenSSL 1.1.1-dev. It added a CMP client implementation consisting of an extension of the crypto library and a command-line interface (CLI) app. The goal was to contribute the implementation upstream to OpenSSL.
+* In June 2020 the upstream integration with the [OpenSSL master branch](https://github.com/openssl/openssl) was finished, and it become part of the [OpenSSL-3.0.0-alpha4](https://www.openssl.org/source/openssl-3.0.0-alpha4.tar.gz) pre-release.<br>
 OpenSSL 3.0 officially includes this CMP implementation and [has been released in September 2021](https://www.openssl.org/blog/blog/2021/09/07/OpenSSL3.Final/).
 <!--By that time there is the opportunity to try out this implementation and provide early feedback that may lead to improvements becoming part of the release.-->
-
+* A [branch of this repository](https://github.com/mpeylo/cmpossl/tree/cmp) was used as an intermediate library for providing implementations of newer CMP features that were not yet part of older OpenSSL library versions.
+Since with the release of OpenSSL 3.5 in April 2025 all features of CMP added by [CMP Updates](https://www.rfc-editor.org/rfc/rfc9480) and described in more detail in the [Lightweight CMP Profile (LCMPP)](https://www.rfc-editor.org/rfc/rfc9483) have been made available in upstream OpenSSL, since October 2025 this software is no more actively maintained.
 
 <!--
 ## How to get started?
